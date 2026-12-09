@@ -7,10 +7,10 @@ Install Tessera from GitHub with npm, import the stylesheet once, and import com
 Tessera is a React package. It needs React 18 or later in your app.
 
 ```sh
-npm install github:priyankaparab-87/tessera#v0.1.0
+npm install github:priyankaparab-87/tessera#v0.2.0
 ```
 
-This installs it straight from GitHub as `tessera-design-system`, pinned to the `v0.1.0` release. Use the same command with a newer tag to update. pnpm (`pnpm add github:priyankaparab-87/tessera#v0.1.0`) and Yarn work the same way.
+This installs it straight from GitHub as `tessera-design-system`, pinned to the `v0.2.0` release. Use the same command with a newer tag to update. pnpm (`pnpm add github:priyankaparab-87/tessera#v0.2.0`) and Yarn work the same way.
 
 ## 2. Use it in your app
 
@@ -54,10 +54,10 @@ const [range, setRange] = useState<[Date | null, Date | null]>([null, null]);
 For a plain HTML page or a prototype, load Tessera from the jsDelivr CDN. It reads React from the page and puts the components on `window.Tessera`.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/priyankaparab-87/tessera@v0.1.0/dist/styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/priyankaparab-87/tessera@v0.2.0/dist/styles.css">
 <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/priyankaparab-87/tessera@v0.1.0/dist/bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/priyankaparab-87/tessera@v0.2.0/dist/bundle.js"></script>
 
 <div id="root"></div>
 <script>
@@ -116,4 +116,4 @@ Type also comes as classes: `title-1` to `title-4`, `body`, `ui`, `ui-strong`, `
 
 ## 7. Update
 
-Install the newer release tag, for example `npm install github:priyankaparab-87/tessera#v0.2.0`, and read the [Changelog](changelog.html) for what changed. With the script tag, change the version in the two CDN links.
+Install the newer release tag, for example `npm install github:priyankaparab-87/tessera#v0.3.0`, and read the [Changelog](changelog.html) for what changed. With the script tag, change the version in the two CDN links.

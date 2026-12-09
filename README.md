@@ -13,7 +13,7 @@ A calm, dense design system for internal tools and data-heavy web apps: queues, 
 ## Use it
 
 ```sh
-npm install github:priyankaparab-87/tessera#v0.1.0
+npm install github:priyankaparab-87/tessera#v0.2.0
 ```
 
 ```jsx
@@ -23,7 +23,7 @@ import { Button } from 'tessera-design-system';
 <Button variant="primary" iconStart="plus">Create case</Button>
 ```
 
-It needs React 18 or later and comes with TypeScript types. No build step? Load `dist/styles.css` and `dist/bundle.js` from `https://cdn.jsdelivr.net/gh/priyankaparab-87/tessera@v0.1.0/` with React on the page, and use `window.Tessera`. [For developers](https://tessera-4df.pages.dev/developers) has both in full.
+It needs React 18 or later and comes with TypeScript types. No build step? Load `dist/styles.css` and `dist/bundle.js` from `https://cdn.jsdelivr.net/gh/priyankaparab-87/tessera@v0.2.0/` with React on the page, and use `window.Tessera`. [For developers](https://tessera-4df.pages.dev/developers) has both in full.
 
 Theme with attributes on `<html>` (`data-theme`, `data-accent`, `data-font`) or `setTheme({ accent: 'teal', font: 'inter' })`.
 
@@ -57,11 +57,11 @@ Python 3 standard library only. Open `site/index.html` through any static server
 
 ## Release a version
 
-1. Set the new version in `package.json`, for example `0.2.0`.
+1. Set the new version in `package.json`, for example `0.3.0`.
 2. Run `python3 scripts/build.py` and add this week's [changelog](docs/changelog.md) entry.
-3. Commit, then tag and push: `git tag v0.2.0 && git push origin main v0.2.0`.
+3. Commit and push, then publish a release on GitHub with the tag `v0.3.0` (Releases → Draft a new release). That creates the tag.
 
-People then install it with `npm install github:priyankaparab-87/tessera#v0.2.0`. Once an `NPM_TOKEN` secret is added to the repo, pushing the tag also publishes it to npm, so `npm install tessera-design-system` works too.
+People then install it with `npm install github:priyankaparab-87/tessera#v0.3.0`. Once an `NPM_TOKEN` secret is added to the repo, publishing the release also publishes it to npm, so `npm install tessera-design-system` works too.
 
 ## Licence
 

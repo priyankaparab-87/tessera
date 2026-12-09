@@ -32,8 +32,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <h1 class="title-1">For developers</h1><nav class="toc" aria-label="On this page"><a href="#1-install">Install</a><a href="#2-use-it-in-your-app">Use it in your app</a><a href="#3-typescript">TypeScript</a><a href="#no-build-step-use-a-script-tag">No build step? Use a script tag</a><a href="#4-use-the-components">Use the components</a><a href="#5-theme">Theme</a><a href="#6-tokens-in-your-own-css">Tokens in your own CSS</a><a href="#7-update">Update</a></nav><div class="doc"><p>Install Tessera from GitHub with npm, import the stylesheet once, and import components by name. It needs React 18 or later.</p>
 <h2 id="1-install">1. Install</h2>
 <p>Tessera is a React package. It needs React 18 or later in your app.</p>
-<pre class="code" data-lang="sh"><code>npm install github:priyankaparab-87/tessera#v0.1.0</code></pre>
-<p>This installs it straight from GitHub as <code>tessera-design-system</code>, pinned to the <code>v0.1.0</code> release. Use the same command with a newer tag to update. pnpm (<code>pnpm add github:priyankaparab-87/tessera#v0.1.0</code>) and Yarn work the same way.</p>
+<pre class="code" data-lang="sh"><code>npm install github:priyankaparab-87/tessera#v0.2.0</code></pre>
+<p>This installs it straight from GitHub as <code>tessera-design-system</code>, pinned to the <code>v0.2.0</code> release. Use the same command with a newer tag to update. pnpm (<code>pnpm add github:priyankaparab-87/tessera#v0.2.0</code>) and Yarn work the same way.</p>
 <h2 id="2-use-it-in-your-app">2. Use it in your app</h2>
 <p>Import the stylesheet once, at your app's entry point, then import components by name.</p>
 <pre class="code" data-lang="jsx"><code>// src/main.jsx
@@ -60,10 +60,10 @@ const [range, setRange] = useState&lt;[Date | null, Date | null]&gt;([null, null
 &lt;DateRangePicker label=&quot;Created&quot; value={range} onChange={setRange} /&gt;;</code></pre>
 <h2 id="no-build-step-use-a-script-tag">No build step? Use a script tag</h2>
 <p>For a plain HTML page or a prototype, load Tessera from the jsDelivr CDN. It reads React from the page and puts the components on <code>window.Tessera</code>.</p>
-<pre class="code" data-lang="html"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/priyankaparab-87/tessera@v0.1.0/dist/styles.css&quot;&gt;
+<pre class="code" data-lang="html"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/priyankaparab-87/tessera@v0.2.0/dist/styles.css&quot;&gt;
 &lt;script src=&quot;https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js&quot;&gt;&lt;/script&gt;
 &lt;script src=&quot;https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js&quot;&gt;&lt;/script&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/priyankaparab-87/tessera@v0.1.0/dist/bundle.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/priyankaparab-87/tessera@v0.2.0/dist/bundle.js&quot;&gt;&lt;/script&gt;
 
 &lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
@@ -96,7 +96,7 @@ themes;       // the options, for building a switcher</code></pre>
 }</code></pre>
 <p>Type also comes as classes: <code>title-1</code> to <code>title-4</code>, <code>body</code>, <code>ui</code>, <code>ui-strong</code>, <code>small</code>, <code>small-strong</code>, <code>mono</code> and the <code>num-*</code> styles for figures. Every token is on <a href="tokens.html">Tokens</a>.</p>
 <h2 id="7-update">7. Update</h2>
-<p>Install the newer release tag, for example <code>npm install github:priyankaparab-87/tessera#v0.2.0</code>, and read the <a href="changelog.html">Changelog</a> for what changed. With the script tag, change the version in the two CDN links.</p></div>
+<p>Install the newer release tag, for example <code>npm install github:priyankaparab-87/tessera#v0.3.0</code>, and read the <a href="changelog.html">Changelog</a> for what changed. With the script tag, change the version in the two CDN links.</p></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>
 </div>
