@@ -12,24 +12,20 @@ A calm, dense design system for internal tools and data-heavy web apps: queues, 
 
 ## Use it
 
-Tessera is plain files. There is no package to install and no build step. Copy `dist/` into your project, then:
-
-```html
-<link rel="stylesheet" href="tessera/tokens.css">
-<link rel="stylesheet" href="tessera/bundle.css">
-<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-<script src="tessera/bundle.js"></script>
+```sh
+npm install github:priyankaparab-87/tessera#v0.1.0
 ```
 
-```js
-const T = window.Tessera, h = React.createElement;
-ReactDOM.createRoot(document.getElementById('root')).render(
-  h(T.Button, { variant: 'primary', iconStart: 'plus' }, 'Create case')
-);
+```jsx
+import 'tessera-design-system/styles.css';
+import { Button } from 'tessera-design-system';
+
+<Button variant="primary" iconStart="plus">Create case</Button>
 ```
 
-Theme with attributes on `<html>` (`data-theme`, `data-accent`, `data-font`) or `Tessera.setTheme({ accent: 'teal', font: 'inter' })`.
+It needs React 18 or later and comes with TypeScript types. No build step? Load `dist/styles.css` and `dist/bundle.js` from `https://cdn.jsdelivr.net/gh/priyankaparab-87/tessera@v0.1.0/` with React on the page, and use `window.Tessera`. [For developers](https://tessera-4df.pages.dev/developers) has both in full.
+
+Theme with attributes on `<html>` (`data-theme`, `data-accent`, `data-font`) or `setTheme({ accent: 'teal', font: 'inter' })`.
 
 ## What's in the repo
 
@@ -38,10 +34,13 @@ Theme with attributes on `<html>` (`data-theme`, `data-accent`, `data-font`) or 
 | `dist/tokens.json` | Source of every token |
 | `dist/tokens.css` | Tokens as CSS variables and type classes, generated from `tokens.json` |
 | `dist/bundle.css` | Component styles, accent and typeface options (loads fonts from Google Fonts) |
-| `dist/bundle.js` | The components, as `window.Tessera`; needs React 18 on the page |
+| `dist/index.js`, `dist/index.cjs` | The package entry points (ES module and CommonJS), generated from `bundle.js` |
+| `dist/styles.css` | `tokens.css` and `bundle.css` in one file, generated |
+| `dist/bundle.js` | The components for a script tag, as `window.Tessera`; needs React on the page. The source the package is built from |
 | `dist/index.d.ts` | Types and usage notes for every component |
 | `docs/` | The brand book (`README.md`), the guides for developers and designers, and each component's guidelines and preview |
-| `scripts/build.py` | Builds `dist/tokens.css` and the docs site into `site/` |
+| `scripts/build.py` | Builds `dist/tokens.css`, the package files and the docs site into `site/` |
+| `package.json` | The npm package: `tessera-design-system` |
 | `site/` | The built docs site, deployed as is |
 
 ## Changelog
@@ -55,6 +54,14 @@ python3 scripts/build.py
 ```
 
 Python 3 standard library only. Open `site/index.html` through any static server.
+
+## Release a version
+
+1. Set the new version in `package.json`, for example `0.2.0`.
+2. Run `python3 scripts/build.py` and add this week's [changelog](docs/changelog.md) entry.
+3. Commit, then tag and push: `git tag v0.2.0 && git push origin main v0.2.0`.
+
+People then install it with `npm install github:priyankaparab-87/tessera#v0.2.0`. Once an `NPM_TOKEN` secret is added to the repo, pushing the tag also publishes it to npm, so `npm install tessera-design-system` works too.
 
 ## Licence
 

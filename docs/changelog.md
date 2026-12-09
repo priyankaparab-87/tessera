@@ -2,6 +2,12 @@
 
 What changed in Tessera each week, newest first, summarised per component or across the system. Small fixes are left out.
 
+## Week of 7 Dec 2026
+
+### Design system
+- Tessera is now an npm package, `tessera-design-system`. Install it with `npm install github:priyankaparab-87/tessera#v0.1.0`, import `tessera-design-system/styles.css` once and import components by name, with TypeScript types included. No more copying files or putting React on `window`.
+- For pages without a build step, the same files load from the jsDelivr CDN.
+
 ## Week of 23 Nov 2026
 
 ### DateRangePicker

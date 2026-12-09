@@ -43,8 +43,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <h2 id="don-t">Don't</h2>
 <ul><li>Don't put more than one or two actions in a row; use the ⋯ row action.</li><li>Don't nest tables.</li></ul></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
-<tr><td><code>columns</code> <span class="req">required</span></td><td><code>Array&lt;{ key: string; label: string; render?: (row: any) =&gt; React.ReactNode; align?: &#x27;left&#x27; | &#x27;right&#x27; | &#x27;center&#x27;; width?: number | string; sortable?: boolean; truncate?: boolean; nowrap?: boolean; /** Figures in the numeric font with tabular digits; defaults to true for right-aligned columns. */ numeric?: boolean; sortValue?: (row: any) =&gt; any }&gt;; rows: Array&lt;object &amp; { id?: string</code></td></tr>
-<tr><td><code>selected</code></td><td><code>boolean }&gt;; selectable?: boolean; defaultSelected?: string[]; onSelectionChange?: (ids: string[]) =&gt; void; defaultSort?: { key: string; dir: &#x27;asc&#x27; | &#x27;desc&#x27; }; rowActions?: boolean; footer?: React.ReactNode; density?: &#x27;default&#x27; | &#x27;compact&#x27;; emptyText?: string; className?: string</code></td></tr>
+<tr><td><code>columns</code> <span class="req">required</span></td><td><code>Array&lt;{ key: string; label: string; render?: (row: any) =&gt; React.ReactNode; align?: &#x27;left&#x27; | &#x27;right&#x27; | &#x27;center&#x27;; width?: number | string; sortable?: boolean; truncate?: boolean; nowrap?: boolean; /** Figures in the numeric font with tabular digits; defaults to true for right-aligned columns. */ numeric?: boolean; sortValue?: (row: any) =&gt; any }&gt;; rows: Array&lt;{ id?: string</code></td></tr>
+<tr><td><code>selected</code></td><td><code>boolean</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Use</h2><pre class="code"><code>const { Table } = window.Tessera;
 const el = React.createElement(Table, { /* props */ });</code></pre>

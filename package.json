@@ -1,0 +1,33 @@
+{
+  "name": "tessera-design-system",
+  "version": "0.1.0",
+  "description": "Tessera: a dense, accessible React design system for internal tools and developer products.",
+  "license": "MIT",
+  "author": "Priyanka Parab",
+  "homepage": "https://tessera-4df.pages.dev",
+  "repository": { "type": "git", "url": "git+https://github.com/priyankaparab-87/tessera.git" },
+  "bugs": { "url": "https://github.com/priyankaparab-87/tessera/issues" },
+  "keywords": ["design-system", "react", "components", "ui", "tokens", "accessible"],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./bundle.css": "./dist/bundle.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./bundle.js": "./dist/bundle.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "LICENSE", "README.md"],
+  "sideEffects": ["**/*.css", "./dist/index.js", "./dist/index.cjs", "./dist/bundle.js"],
+  "peerDependencies": {
+    "react": ">=18"
+  }
+}

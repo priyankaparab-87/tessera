@@ -516,6 +516,8 @@ def component_page(c, props, nav_pos):
 def main():
     tokens = json.load(open(os.path.join(DIST, 'tokens.json')))
     open(os.path.join(DIST, 'tokens.css'), 'w').write(build_tokens_css(tokens))
+    import package  # dist/index.js, index.cjs and styles.css for npm
+    package.main()
 
     readme = open(os.path.join(DOCS, 'README.md')).read()
     comps = read_components()

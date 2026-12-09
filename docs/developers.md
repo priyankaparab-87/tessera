@@ -1,64 +1,26 @@
 # For developers
 
-Tessera is plain files: two stylesheets and one script that defines `window.Tessera`. It needs React 18. There is no package to install and no build step of its own.
+Install Tessera from GitHub with npm, import the stylesheet once, and import components by name. It needs React 18 or later.
 
-## 1. Get the files
+## 1. Install
 
-Copy these five files from `dist/` in the repository into your project, for example into `tessera/`:
-
-| File | What it is |
-| --- | --- |
-| [`tokens.css`](tessera/tokens.css) | Every token as a CSS variable, light and dark, plus the type classes |
-| [`bundle.css`](tessera/bundle.css) | Component styles and the accent and typeface options. Loads the fonts from Google Fonts |
-| [`bundle.js`](tessera/bundle.js) | The components, as `window.Tessera`. Reads `window.React` |
-| [`index.d.ts`](tessera/index.d.ts) | Types and usage notes for every component |
-| [`tokens.json`](tessera/tokens.json) | The source of the tokens, for other tools and platforms |
-
-Keep your own copy rather than linking this site, so an update to Tessera never changes your app without you choosing it.
-
-## 2a. A plain HTML page
-
-Load React 18 before `bundle.js`, and the two stylesheets in this order.
-
-```html
-<link rel="stylesheet" href="tessera/tokens.css">
-<link rel="stylesheet" href="tessera/bundle.css">
-<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-<script src="tessera/bundle.js"></script>
-
-<div id="root"></div>
-<script>
-  const T = window.Tessera, h = React.createElement;
-  ReactDOM.createRoot(document.getElementById('root')).render(
-    h(T.Button, { variant: 'primary', iconStart: 'plus' }, 'Create case')
-  );
-</script>
-```
-
-## 2b. An app with a bundler (Vite, webpack)
-
-Install React 18 from npm, then put React on `window` before the bundle runs. Imports run in order, so a one-line module imported first is enough.
+Tessera is a React package. It needs React 18 or later in your app.
 
 ```sh
-npm install react@18 react-dom@18
+npm install github:priyankaparab-87/tessera#v0.1.0
 ```
 
-```js
-// src/tessera-react.js
-import React from 'react';
-window.React = React;
-```
+This installs it straight from GitHub as `tessera-design-system`, pinned to the `v0.1.0` release. Use the same command with a newer tag to update. pnpm (`pnpm add github:priyankaparab-87/tessera#v0.1.0`) and Yarn work the same way.
+
+## 2. Use it in your app
+
+Import the stylesheet once, at your app's entry point, then import components by name.
 
 ```jsx
 // src/main.jsx
-import './tessera-react.js';      // must come before the bundle
-import './tessera/bundle.js';
-import './tessera/tokens.css';
-import './tessera/bundle.css';
+import 'tessera-design-system/styles.css';
 import { createRoot } from 'react-dom/client';
-
-const { Button, Badge } = window.Tessera;
+import { Button, Badge } from 'tessera-design-system';
 
 function App() {
   return (
@@ -72,22 +34,43 @@ function App() {
 createRoot(document.getElementById('root')).render(<App />);
 ```
 
+- The package ships ES modules and CommonJS, so it works with Vite, webpack and other bundlers. It is marked `'use client'`, which the Next.js App Router needs for interactive components.
+- `styles.css` holds the tokens and the component styles in one file and loads the fonts from Google Fonts. To load them separately, import `tessera-design-system/tokens.css` and then `tessera-design-system/bundle.css`.
+- `tessera-design-system/tokens.json` is the source of every token, for other tools and platforms.
+
 ## 3. TypeScript
 
-Add one declaration file so `window.Tessera` is typed. Props are then checked and the usage notes show on hover.
+Types come with the package: props are checked and each component's usage notes show on hover. There is nothing to set up.
 
-```ts
-// src/tessera-global.d.ts
-import type * as TesseraTypes from './tessera/index';
-declare global {
-  interface Window { Tessera: typeof TesseraTypes }
-}
-export {};
+```tsx
+import { DateRangePicker } from 'tessera-design-system';
+
+const [range, setRange] = useState<[Date | null, Date | null]>([null, null]);
+<DateRangePicker label="Created" value={range} onChange={setRange} />;
+```
+
+## No build step? Use a script tag
+
+For a plain HTML page or a prototype, load Tessera from the jsDelivr CDN. It reads React from the page and puts the components on `window.Tessera`.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/priyankaparab-87/tessera@v0.1.0/dist/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/priyankaparab-87/tessera@v0.1.0/dist/bundle.js"></script>
+
+<div id="root"></div>
+<script>
+  const T = window.Tessera, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(T.Button, { variant: 'primary', iconStart: 'plus' }, 'Create case')
+  );
+</script>
 ```
 
 ## 4. Use the components
 
-- Every component is on `window.Tessera` under the name shown in [Components](components/index.html): `Button`, `TextField`, `Table` and so on.
+- Import each component by the name shown in [Components](components/index.html): `Button`, `TextField`, `Table` and so on. With the script tag they are on `window.Tessera` under the same names.
 - Each component page lists its props and says when to use it, what to use instead, and do and don't.
 - Not sure which one fits? Start from [Picking a component](components/index.html#picking-a-component).
 - Icons are Tessera's own set. Pass a name such as `iconStart="plus"`, or render `<Icon name="search" />`. The [Icon](components/Icon.html) page shows every name.
@@ -103,9 +86,11 @@ Set attributes on `<html>`, or on any container to theme just that part:
 Or switch at runtime:
 
 ```js
-Tessera.setTheme({ accent: 'teal', font: 'inter', mode: 'dark' });
-Tessera.getTheme();   // { accent, font, mode }
-Tessera.themes;       // the options, for building a switcher
+import { setTheme, getTheme, themes } from 'tessera-design-system';
+
+setTheme({ accent: 'teal', font: 'inter', mode: 'dark' });
+getTheme();   // { accent, font, mode }
+themes;       // the options, for building a switcher
 ```
 
 - Modes: `light` (default), `dark`. Accents: `indigo` (default), `cobalt`, `teal`, `graphite`. Typefaces: `geist` (default), `plex`, `inter`, `system`.
@@ -131,4 +116,4 @@ Type also comes as classes: `title-1` to `title-4`, `body`, `ui`, `ui-strong`, `
 
 ## 7. Update
 
-Replace the five files with the new ones from `dist/`. `tokens.css` is generated from `tokens.json` by `python3 scripts/build.py`; edit `tokens.json`, never `tokens.css`.
+Install the newer release tag, for example `npm install github:priyankaparab-87/tessera#v0.2.0`, and read the [Changelog](changelog.html) for what changed. With the script tag, change the version in the two CDN links.
