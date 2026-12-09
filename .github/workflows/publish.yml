@@ -1,6 +1,7 @@
 name: Publish to npm
 
-# Runs when a version tag such as v0.2.0 is pushed. Publishes only if the repo has an NPM_TOKEN secret.
+# Runs when a version tag such as v0.2.0 is pushed (publishing a GitHub release creates it).
+# Authenticates with the NPM_TOKEN secret if there is one, otherwise with npm trusted publishing (OIDC).
 on:
   push:
     tags: ['v*']
@@ -18,10 +19,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           registry-url: https://registry.npmjs.org
       - name: Check the tag matches package.json
         run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
       - name: Publish
-        if: ${{ env.NODE_AUTH_TOKEN != '' }}
         run: npm publish --provenance --access public
