@@ -10,6 +10,9 @@ What changed in Tessera each week, newest first, summarised per component or acr
 ### Breadcrumbs
 - Long trails can now collapse: set `maxItems`, and the levels in the middle move into a **…** menu of links. `itemsBeforeCollapse` and `itemsAfterCollapse` set how many stay visible on each side; the first item and the current page always do.
 
+### Timeline
+- The examples now play like a live record: in the activity feed, events arrive one at a time; in order progress, each stage moves from not started to in progress to done. Both play once, and **Run again** replays them.
+
 ### Design system
 - Tessera is now an npm package, `tessera-design-system`. Install it with `npm install tessera-design-system`, import `tessera-design-system/styles.css` once and import components by name, with TypeScript types included. No more copying files or putting React on `window`.
 - For pages without a build step, the same files load from the jsDelivr CDN.

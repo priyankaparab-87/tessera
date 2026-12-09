@@ -17,17 +17,31 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <script src="../../tessera/bundle.js"></script>
 </head>
 <body>
-<div id="root" class="ex-root is-width" style="--ex-w:520px"></div>
+<div id="root" class="ex-root is-width is-tall" style="--ex-w:520px;min-height:320px"></div>
 <script>
 var T = window.Tessera, Icon = T.Icon, Button = T.Button, IconButton = T.IconButton, ButtonGroup = T.ButtonGroup, SplitButton = T.SplitButton, ToggleButton = T.ToggleButton, SegmentedControl = T.SegmentedControl, Link = T.Link, CopyButton = T.CopyButton, TextField = T.TextField, TextArea = T.TextArea, NumberField = T.NumberField, PasswordField = T.PasswordField, SearchField = T.SearchField, Select = T.Select, Combobox = T.Combobox, MultiSelect = T.MultiSelect, Checkbox = T.Checkbox, CheckboxGroup = T.CheckboxGroup, Radio = T.Radio, RadioGroup = T.RadioGroup, Switch = T.Switch, Slider = T.Slider, RangeSlider = T.RangeSlider, Calendar = T.Calendar, DatePicker = T.DatePicker, DateRangePicker = T.DateRangePicker, TimePicker = T.TimePicker, FileUpload = T.FileUpload, InlineEdit = T.InlineEdit, Fieldset = T.Fieldset, Menu = T.Menu, MenuButton = T.MenuButton, Popover = T.Popover, Tooltip = T.Tooltip, Dialog = T.Dialog, ConfirmDialog = T.ConfirmDialog, Drawer = T.Drawer, Toast = T.Toast, CommandPalette = T.CommandPalette, Alert = T.Alert, Banner = T.Banner, ProgressBar = T.ProgressBar, Spinner = T.Spinner, Skeleton = T.Skeleton, EmptyState = T.EmptyState, AppHeader = T.AppHeader, SideNav = T.SideNav, TopNav = T.TopNav, Tabs = T.Tabs, Breadcrumbs = T.Breadcrumbs, Pagination = T.Pagination, Stepper = T.Stepper, Accordion = T.Accordion, TreeView = T.TreeView, Badge = T.Badge, Tag = T.Tag, TagGroup = T.TagGroup, Avatar = T.Avatar, AvatarGroup = T.AvatarGroup, Kbd = T.Kbd, CodeInline = T.CodeInline, CodeBlock = T.CodeBlock, CopyInline = T.CopyInline, DescriptionList = T.DescriptionList, Stat = T.Stat, Timeline = T.Timeline, Comment = T.Comment, List = T.List, Card = T.Card, Divider = T.Divider, Table = T.Table, PageHeader = T.PageHeader, Toolbar = T.Toolbar, TableToolbar = T.TableToolbar, FilterBar = T.FilterBar, FilterPanel = T.FilterPanel, KanbanColumn = T.KanbanColumn, KanbanCard = T.KanbanCard;
-var __Example = function() {
-  return /* @__PURE__ */ React.createElement(Timeline, { label: "Case activity", items: [
-    { title: /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, "Lina Park"), " approved the credit"), time: "2 Sep, 10:12", icon: "check", tone: "success" },
-    { title: /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, "Ana Ortiz"), " added a note"), time: "1 Sep, 17:40", avatar: "Ana Ortiz", body: "Customer sent photos of the damaged box." },
-    { title: "Priority changed to High", time: "1 Sep, 09:02", icon: "arrow-up", tone: "warning" },
-    { title: "Case created from email", time: "1 Sep, 08:56", icon: "mail" }
-  ] });
-};
+function Example() {
+  const events = [
+    { id: "created", title: "Case created from email", time: "1 Sep, 08:56", icon: "mail" },
+    { id: "priority", title: "Priority changed to High", time: "1 Sep, 09:02", icon: "arrow-up", tone: "warning" },
+    { id: "note", title: /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, "Ana Ortiz"), " added a note"), time: "1 Sep, 17:40", avatar: "Ana Ortiz", body: "Customer sent photos of the damaged box." },
+    { id: "credit", title: /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, "Lina Park"), " approved the credit"), time: "2 Sep, 10:12", icon: "check", tone: "success" }
+  ];
+  const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [shown, setShown] = React.useState(reduce ? events.length : 1);
+  const [run, setRun] = React.useState(0);
+  React.useEffect(() => {
+    if (reduce) return;
+    setShown(1);
+    const timers = events.slice(1).map((_, i) => setTimeout(() => setShown(i + 2), 1200 + i * 1200));
+    return () => timers.forEach(clearTimeout);
+  }, [run]);
+  const done = shown === events.length;
+  return /* @__PURE__ */ React.createElement("div", { className: "tl-live" }, /* @__PURE__ */ React.createElement("style", null, `.tl-live .ts-timeline__item { animation: tl-in .32s cubic-bezier(.2,.8,.2,1) both }
+@keyframes tl-in { from { opacity: 0; transform: translateY(-6px) } }
+@media (prefers-reduced-motion: reduce) { .tl-live .ts-timeline__item { animation: none } }`), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 16 } }, /* @__PURE__ */ React.createElement("span", { className: "small", style: { color: "var(--text-muted)" }, "aria-live": "polite" }, done ? "All events loaded" : "New events arriving\u2026"), /* @__PURE__ */ React.createElement(Button, { size: "sm", variant: "tertiary", iconStart: "refresh", disabled: !done, onClick: () => setRun(run + 1) }, "Run again")), /* @__PURE__ */ React.createElement(Timeline, { label: "Case activity", items: events.slice(0, shown).reverse() }));
+}
+var __Example = Example;
 
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(__Example));
 </script>
