@@ -1,16 +1,16 @@
 # For developers
 
-Install Tessera from GitHub with npm, import the stylesheet once, and import components by name. It needs React 18 or later.
+Install Tessera from npm, import the stylesheet once, and import components by name. It needs React 18 or later.
 
 ## 1. Install
 
 Tessera is a React package. It needs React 18 or later in your app.
 
 ```sh
-npm install github:priyankaparab-87/tessera#v0.2.0
+npm install tessera-design-system
 ```
 
-This installs it straight from GitHub as `tessera-design-system`, pinned to the `v0.2.0` release. Use the same command with a newer tag to update. pnpm (`pnpm add github:priyankaparab-87/tessera#v0.2.0`) and Yarn work the same way.
+pnpm (`pnpm add tessera-design-system`) and Yarn (`yarn add tessera-design-system`) work too. The package is [tessera-design-system on npm](https://www.npmjs.com/package/tessera-design-system).
 
 ## 2. Use it in your app
 
@@ -116,4 +116,4 @@ Type also comes as classes: `title-1` to `title-4`, `body`, `ui`, `ui-strong`, `
 
 ## 7. Update
 
-Install the newer release tag, for example `npm install github:priyankaparab-87/tessera#v0.3.0`, and read the [Changelog](changelog.html) for what changed. With the script tag, change the version in the two CDN links.
+Run `npm install tessera-design-system@latest` and read the [Changelog](changelog.html) for what changed. With the script tag, change the version in the two CDN links.

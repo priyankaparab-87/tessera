@@ -13,7 +13,7 @@ A calm, dense design system for internal tools and data-heavy web apps: queues, 
 ## Use it
 
 ```sh
-npm install github:priyankaparab-87/tessera#v0.2.0
+npm install tessera-design-system
 ```
 
 ```jsx
@@ -61,7 +61,7 @@ Python 3 standard library only. Open `site/index.html` through any static server
 2. Run `python3 scripts/build.py` and add this week's [changelog](docs/changelog.md) entry.
 3. Commit and push, then publish a release on GitHub with the tag `v0.3.0` (Releases → Draft a new release). That creates the tag.
 
-People then install it with `npm install github:priyankaparab-87/tessera#v0.3.0`. Once an `NPM_TOKEN` secret is added to the repo, publishing the release also publishes it to npm, so `npm install tessera-design-system` works too.
+Publishing the release runs `.github/workflows/publish.yml`, which publishes the new version to npm through npm trusted publishing.
 
 ## Licence
 
