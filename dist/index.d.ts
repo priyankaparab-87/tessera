@@ -130,7 +130,19 @@ export interface TabsProps { items: Array<{ id: string; label: string; count?: n
  * Don't: Don't use tabs for sequential steps.
  */
 export declare const Tabs: React.FC<TabsProps>;
-export interface BreadcrumbsProps { items: Array<{ label: string; href?: string }>; className?: string }
+export interface BreadcrumbsProps {
+  items: Array<{ label: string; href?: string }>;
+  /** Collapse the trail when it has more items than this. The middle items move into a "…" menu. */
+  maxItems?: number;
+  /** Items kept before the "…" menu when collapsed. Default 1. */
+  itemsBeforeCollapse?: number;
+  /** Items kept after the "…" menu when collapsed, including the current page. Default 1. */
+  itemsAfterCollapse?: number;
+  /** Start with the "…" menu open (for previews). */
+  menuOpen?: boolean;
+  /** Accessible name of the nav. Default "Breadcrumb". */
+  label?: string;
+  className?: string }
 /** Use: Show where a page sits in a hierarchy and link back up.
  * Instead: Flat apps with no hierarchy → omit.
  * Do: Put it above the page title; the last item is the current page.
@@ -171,7 +183,7 @@ export interface SideNavProps { items: Array<{ id: string; label: string; icon: 
  * Don't: Don't put actions (Create…) in the nav.
  */
 export declare const SideNav: React.FC<SideNavProps>;
-type MenuItem = { id?: string; label?: string; icon?: string; shortcut?: string; description?: string; tone?: 'critical'; checked?: boolean; disabled?: boolean; submenu?: boolean; divider?: boolean; section?: string; onSelect?: () => void };
+type MenuItem = { id?: string; label?: string; href?: string; icon?: string; shortcut?: string; description?: string; tone?: 'critical'; checked?: boolean; disabled?: boolean; submenu?: boolean; divider?: boolean; section?: string; onSelect?: () => void };
 type Crumb = { label: string; href?: string };
 type TreeNode = { id: string; label: string; icon?: string; count?: number; children?: TreeNode[] };
 export interface ButtonGroupProps { attached?: boolean; label?: string; children: React.ReactNode; className?: string }

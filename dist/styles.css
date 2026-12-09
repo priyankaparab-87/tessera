@@ -430,6 +430,8 @@ html, body { margin: 0; background: var(--bg-page); color: var(--text); font-fam
 .ts-crumbs li { display: inline-flex; align-items: center; gap: var(--space-4); font: 400 14px/20px var(--font-sans); }
 .ts-crumbs li > span[aria-current] { color: var(--text); font-weight: 600; }
 .ts-crumbs__sep { color: var(--text-muted); }
+.ts-crumbs__more .ts-iconbtn { margin: -4px 0; }
+a.ts-menu__item { color: var(--text); text-decoration: none; }
 
 /* ---------- Card ---------- */
 .ts-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; min-width: 0; }

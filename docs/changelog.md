@@ -7,6 +7,9 @@ What changed in Tessera each week, newest first, summarised per component or acr
 ### RangeSlider
 - New component: a slider with two handles for picking a minimum and a maximum, such as an amount range in a filter bar. The selected range shows beside the label, and `format` sets how each end reads (currency, units, "and above").
 
+### Breadcrumbs
+- Long trails can now collapse: set `maxItems`, and the levels in the middle move into a **…** menu of links. `itemsBeforeCollapse` and `itemsAfterCollapse` set how many stay visible on each side; the first item and the current page always do.
+
 ### Design system
 - Tessera is now an npm package, `tessera-design-system`. Install it with `npm install tessera-design-system`, import `tessera-design-system/styles.css` once and import components by name, with TypeScript types included. No more copying files or putting React on `window`.
 - For pages without a build step, the same files load from the jsDelivr CDN.

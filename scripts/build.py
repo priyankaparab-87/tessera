@@ -401,8 +401,8 @@ def example_doc(c, ex, names, prefix='../../'):
              '.ex-root{box-sizing:border-box;padding:32px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}'
              '.ex-root.is-start{justify-content:flex-start}'
              '.ex-root.is-tall{align-content:flex-start;align-items:flex-start}'
-             '.ex-root.is-stretch,.ex-root.is-width{display:block}.ex-root.is-stretch>*+*,.ex-root.is-width>*+*{margin-top:12px}'
-             '.ex-root.is-width>*{max-width:var(--ex-w);margin-left:auto;margin-right:auto}')
+             '.ex-root.is-stretch,.ex-root.is-width{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start}'
+             '.ex-root.is-width>*{width:100%;max-width:var(--ex-w);margin-left:auto;margin-right:auto;box-sizing:border-box}')
     root_cls = {'stretch': ' is-stretch', 'start': ' is-start'}.get(ex['align'], '')
     css = []
     if ex.get('width'):

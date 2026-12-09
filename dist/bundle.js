@@ -253,14 +253,25 @@
 
   function Breadcrumbs(props) {
     var items = props.items || [];
-    return h('nav', { className: cx('ts-crumbs', props.className), 'aria-label': 'Breadcrumb' },
-      h('ol', null, items.map(function (it, i) {
-        var last = i === items.length - 1;
-        return h('li', { key: i },
-          last ? h('span', { 'aria-current': 'page', className: 'ts-crumbs__current', title: txt(it.label) }, it.label) : h('a', { href: it.href || '#', className: 'ts-link ts-crumbs__link', title: txt(it.label) }, it.label),
-          last ? null : h(Icon, { name: 'chevron-right', size: 16, className: 'ts-crumbs__sep' }));
-      }))
-    );
+    var max = props.maxItems, before = props.itemsBeforeCollapse == null ? 1 : props.itemsBeforeCollapse, after = props.itemsAfterCollapse == null ? 1 : props.itemsAfterCollapse;
+    var collapse = max != null && items.length > max && before + after < items.length;
+    var hidden = collapse ? items.slice(before, items.length - after) : [];
+    var m = useMenuTrigger(props.menuOpen);
+    function crumb(it, i, last) {
+      return h('li', { key: i },
+        last ? h('span', { 'aria-current': 'page', className: 'ts-crumbs__current', title: txt(it.label) }, it.label) : h('a', { href: it.href || '#', className: 'ts-link ts-crumbs__link', title: txt(it.label) }, it.label),
+        last ? null : h(Icon, { name: 'chevron-right', size: 16, className: 'ts-crumbs__sep' }));
+    }
+    var list = !collapse ? items.map(function (it, i) { return crumb(it, i, i === items.length - 1); }) :
+      items.slice(0, before).map(function (it, i) { return crumb(it, i, false); }).concat([
+        h('li', { key: 'more', className: 'ts-crumbs__more' },
+          h('div', { className: 'ts-pop-anchor', ref: m.ref },
+            h(IconButton, Object.assign({ icon: 'more-horizontal', size: 'sm', variant: 'tertiary', label: 'Show ' + hidden.length + ' more ' + (hidden.length === 1 ? 'level' : 'levels') }, m.triggerProps())),
+            m.open ? h('div', { className: 'ts-pop' }, h(Menu, { id: m.menuId, label: 'Hidden breadcrumbs', autoFocus: m.userOpened(), onClose: m.close,
+              items: hidden.map(function (it, j) { return { id: String(j), label: it.label, href: it.href || '#' }; }) })) : null),
+          h(Icon, { name: 'chevron-right', size: 16, className: 'ts-crumbs__sep' }))
+      ]).concat(items.slice(items.length - after).map(function (it, i) { return crumb(it, items.length - after + i, i === after - 1); }));
+    return h('nav', { className: cx('ts-crumbs', props.className), 'aria-label': props.label || 'Breadcrumb' }, h('ol', null, list));
   }
 
   /* ---------- Containers ---------- */
@@ -861,7 +872,7 @@
       items.map(function (it, i) {
         if (it.divider) return h('div', { key: 'd' + i, className: 'ts-menu__divider', role: 'separator' });
         if (it.section) return h('div', { key: 's' + i, className: 'ts-menu__section', role: 'presentation' }, it.section);
-        return h('button', { key: it.id || i, type: 'button', role: it.checked != null ? 'menuitemcheckbox' : 'menuitem', 'aria-checked': it.checked != null ? !!it.checked : undefined,
+        return h(it.href && !it.disabled ? 'a' : 'button', { key: it.id || i, type: it.href ? undefined : 'button', href: it.href && !it.disabled ? it.href : undefined, role: it.checked != null ? 'menuitemcheckbox' : 'menuitem', 'aria-checked': it.checked != null ? !!it.checked : undefined,
           'aria-haspopup': it.submenu ? 'menu' : undefined, tabIndex: i === firstEnabled ? 0 : -1, title: txt(it.label),
           disabled: it.disabled, className: cx('ts-menu__item', it.tone === 'critical' && 'is-critical', it.active && 'is-active'),
           onClick: function () { it.onSelect && it.onSelect(); props.onSelect && props.onSelect(it.id); } },
@@ -874,20 +885,20 @@
   }
 
   function useMenuTrigger(initial) {
-    var s = useState(!!initial), open = s[0], setOpen = s[1]; var ref = useRef(null); var menuId = useId() + '-menu';
+    var s = useState(!!initial), open = s[0], setOpen = s[1]; var ref = useRef(null); var menuId = useId() + '-menu'; var touched = useRef(false);
     useOutside(ref, open, function () { setOpen(false); });
     function focusTrigger() { var b = ref.current && ref.current.querySelector('button[aria-haspopup="menu"]'); b && b.focus(); }
     function close(why) { setOpen(false); if (why !== 'Tab') setTimeout(focusTrigger, 0); }
     function triggerProps() { return { 'aria-haspopup': 'menu', 'aria-expanded': open, 'aria-controls': open ? menuId : undefined,
-      onClick: function () { setOpen(!open); }, onKeyDown: function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setOpen(true); } } }; }
-    return { open: open, setOpen: setOpen, ref: ref, menuId: menuId, close: close, triggerProps: triggerProps };
+      onClick: function () { touched.current = true; setOpen(!open); }, onKeyDown: function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); touched.current = true; setOpen(true); } } }; }
+    return { open: open, setOpen: setOpen, ref: ref, menuId: menuId, close: close, triggerProps: triggerProps, userOpened: function () { return touched.current || !initial; } };
   }
   function MenuButton(props) {
     var m = useMenuTrigger(props.open);
     return h('div', { className: 'ts-pop-anchor', ref: m.ref },
       props.icon && !props.children ? h(IconButton, Object.assign({ icon: props.icon, label: props.label || 'More actions', variant: props.variant || 'tertiary', size: props.size }, m.triggerProps()))
         : h(Button, Object.assign({ variant: props.variant || 'secondary', size: props.size, iconEnd: 'chevron-down', iconStart: props.icon }, m.triggerProps()), props.children),
-      m.open ? h('div', { className: cx('ts-pop', props.align === 'end' && 'ts-pop--end') }, h(Menu, { id: m.menuId, label: props.label || txt(props.children), items: props.items, autoFocus: !props.open, onClose: m.close, onSelect: function (id) { m.close(); props.onSelect && props.onSelect(id); } })) : null);
+      m.open ? h('div', { className: cx('ts-pop', props.align === 'end' && 'ts-pop--end') }, h(Menu, { id: m.menuId, label: props.label || txt(props.children), items: props.items, autoFocus: m.userOpened(), onClose: m.close, onSelect: function (id) { m.close(); props.onSelect && props.onSelect(id); } })) : null);
   }
 
   function Popover(props) {
