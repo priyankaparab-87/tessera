@@ -22,7 +22,7 @@ code { font: var(--text-mono); font-family: var(--font-mono); font-size: 13px; b
 
 /* Frame */
 .frame { display: grid; grid-template-columns: var(--sidenav-open) minmax(0, 1fr); min-height: calc(100vh - var(--header-height)); }
-.side-wrap { position: sticky; top: var(--header-height); height: calc(100vh - var(--header-height)); overflow-y: auto; border-right: 1px solid var(--border); background: var(--surface); }
+.side-wrap { position: sticky; top: var(--header-height); height: calc(100vh - var(--header-height)); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; border-right: 1px solid var(--border); background: var(--surface); }
 .side { padding: var(--space-12) var(--space-8) var(--space-32); }
 .side-group { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-16); }
 .side-label { margin: 0 0 var(--space-4); padding: 0 var(--space-8); font: var(--text-small-strong); font-family: var(--font-sans); color: var(--text-muted); }

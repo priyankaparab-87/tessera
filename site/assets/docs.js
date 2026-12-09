@@ -139,3 +139,21 @@
   window.addEventListener('scroll', update, { passive: true });
   update();
 })();
+
+/* Keep the sidebar where it was between pages, and keep the current page in view */
+(function () {
+  var side = document.querySelector('.side-wrap');
+  if (!side) return;
+  var KEY = 'tessera-side-scroll';
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  if (saved != null) side.scrollTop = +saved;
+  var cur = side.querySelector('a[aria-current="page"]');
+  if (cur) {
+    var s = side.getBoundingClientRect(), c = cur.getBoundingClientRect(), pad = 64;
+    if (c.top < s.top + pad || c.bottom > s.bottom - 16) side.scrollTop += c.top - s.top - s.height / 3;
+  }
+  function save() { try { sessionStorage.setItem(KEY, String(side.scrollTop)); } catch (e) {} }
+  side.addEventListener('scroll', save, { passive: true });
+  window.addEventListener('pagehide', save);
+})();
