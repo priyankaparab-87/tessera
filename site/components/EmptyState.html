@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Feedback</p>
 <h1 class="title-1">EmptyState</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-no-results" class="sub">No results</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">What to show when there is nothing yet, or nothing matches. Say why it's empty and offer the one action that fixes it.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#examples">Examples</a><a href="#ex-no-results" class="sub">No results</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">What to show when there is nothing yet, or nothing matches. Say why it's empty and offer the one action that fixes it.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/EmptyState/default.html" title="EmptyState: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/EmptyState/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;EmptyState icon=&quot;board&quot; title=&quot;No cases waiting for approval&quot; action={&lt;Button variant=&quot;primary&quot; iconStart=&quot;plus&quot;&gt;Create case&lt;/Button&gt;}&gt;Cases appear here when a credit or refund needs a manager’s sign-off.&lt;/EmptyState&gt;</code></pre></figure>
 <h2 id="examples">Examples</h2>
 <section class="ex" id="ex-no-results"><h3 class="title-4">No results</h3><p class="muted">Small size, for search and filter results.</p><figure class="ex-stage"><iframe src="../previews/EmptyState/no-results.html" title="EmptyState: No results" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/EmptyState/no-results.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;EmptyState size=&quot;sm&quot; icon=&quot;search&quot; title=&quot;No results&quot; secondaryAction={&lt;Button size=&quot;sm&quot;&gt;Clear filters&lt;/Button&gt;}&gt;Try a different search or remove a filter.&lt;/EmptyState&gt;</code></pre></figure></section>
@@ -48,7 +47,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>children</code></td><td><code>React.ReactNode</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { EmptyState } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { EmptyState } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="Skeleton.html"><span class="muted">Previous</span>Skeleton</a><a class="pn next" href="Tabs.html"><span class="muted">Next</span>Tabs</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

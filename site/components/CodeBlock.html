@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Data display</p>
 <h1 class="title-1">CodeBlock</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Multi-line code with a copy button. Use for API payloads, configuration and logs.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Multi-line code with a copy button. Use for API payloads, configuration and logs.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/CodeBlock/default.html" title="CodeBlock: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/CodeBlock/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;CodeBlock title=&quot;Webhook payload&quot; lineNumbers code={&#x27;{\n  &quot;event&quot;: &quot;case.closed&quot;,\n  &quot;id&quot;: &quot;CS-137&quot;,\n  &quot;closedBy&quot;: &quot;lina.park&quot;\n}&#x27;} /&gt;</code></pre></figure>
 <h2 id="guidelines">Guidelines</h2>
 <div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Multi-line code, payloads, configuration or logs with a copy button.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>One value in a sentence → CodeInline.</p></div></div>
@@ -44,7 +43,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>lineNumbers</code></td><td><code>boolean</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { CodeBlock } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { CodeBlock } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="CodeInline.html"><span class="muted">Previous</span>CodeInline</a><a class="pn next" href="CopyInline.html"><span class="muted">Next</span>CopyInline</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

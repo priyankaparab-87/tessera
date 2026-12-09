@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">Calendar</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-range" class="sub">Range</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Month grid used by DatePicker and DateRangePicker. Weeks start on Monday; today has an outline; selected days use <code>accent</code>.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#examples">Examples</a><a href="#ex-range" class="sub">Range</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Month grid used by DatePicker and DateRangePicker. Weeks start on Monday; today has an outline; selected days use <code>accent</code>.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/Calendar/single-date.html" title="Calendar: Single date" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Calendar/single-date.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Calendar value={new Date(2026, 8, 18)} /&gt;</code></pre></figure>
 <h2 id="examples">Examples</h2>
 <section class="ex" id="ex-range"><h3 class="title-4">Range</h3><p class="muted">rangeStart and rangeEnd highlight the days in between.</p><figure class="ex-stage"><iframe src="../previews/Calendar/range.html" title="Calendar: Range" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Calendar/range.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Calendar rangeStart={new Date(2026, 8, 8)} rangeEnd={new Date(2026, 8, 19)} /&gt;</code></pre></figure></section>
@@ -47,7 +46,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>onChange</code></td><td><code>(d: Date) =&gt; void; today?: Date; className?: string</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { Calendar } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { Calendar } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="RangeSlider.html"><span class="muted">Previous</span>RangeSlider</a><a class="pn next" href="DatePicker.html"><span class="muted">Next</span>DatePicker</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

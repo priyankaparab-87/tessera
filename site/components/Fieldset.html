@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">Fieldset</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">A titled section of a form. Use to break long forms into scannable groups; <code>columns={2}</code> for short paired fields.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">A titled section of a form. Use to break long forms into scannable groups; <code>columns={2}</code> for short paired fields.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/Fieldset/default.html" title="Fieldset: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Fieldset/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Fieldset legend=&quot;Shipping address&quot; description=&quot;Used for replacements and returns.&quot; columns={2}&gt;
   &lt;TextField label=&quot;Street&quot; /&gt;
   &lt;TextField label=&quot;City&quot; /&gt;
@@ -49,7 +48,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>children</code> <span class="req">required</span></td><td><code>React.ReactNode</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { Fieldset } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { Fieldset } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="InlineEdit.html"><span class="muted">Previous</span>InlineEdit</a><a class="pn next" href="Menu.html"><span class="muted">Next</span>Menu</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

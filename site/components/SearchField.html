@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">SearchField</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Text input for search with a leading search icon and a clear button once filled.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Text input for search with a leading search icon and a clear button once filled.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/SearchField/default.html" title="SearchField: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/SearchField/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;SearchField placeholder=&quot;Search cases by number or customer&quot; /&gt;</code></pre></figure>
 <h2 id="guidelines">Guidelines</h2>
 <div class="doc"><ul><li>Placeholder says what can be searched (“Search cases by number or customer”).</li><li>In filter rows it sits first and takes the remaining width; in the AppHeader it is <code>sm</code>.</li></ul></div>
@@ -45,7 +44,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>onChange</code></td><td><code>(value: string) =&gt; void; size?: &#x27;sm&#x27; | &#x27;md&#x27; | &#x27;lg&#x27;; disabled?: boolean; className?: string</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { SearchField } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { SearchField } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="PasswordField.html"><span class="muted">Previous</span>PasswordField</a><a class="pn next" href="Select.html"><span class="muted">Next</span>Select</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

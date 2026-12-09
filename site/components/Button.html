@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Actions</p>
 <h1 class="title-1">Button</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-variants" class="sub">Variants</a><a href="#ex-critical" class="sub">Critical</a><a href="#ex-sizes" class="sub">Sizes</a><a href="#ex-loading-and-disabled" class="sub">Loading and disabled</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Triggers an action. Secondary is the default; use <strong>primary</strong> once per view for the main thing the page is for (top-right of the page title, or bottom-right of a card or dialog).</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#examples">Examples</a><a href="#ex-variants" class="sub">Variants</a><a href="#ex-critical" class="sub">Critical</a><a href="#ex-sizes" class="sub">Sizes</a><a href="#ex-loading-and-disabled" class="sub">Loading and disabled</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Triggers an action. Secondary is the default; use <strong>primary</strong> once per view for the main thing the page is for (top-right of the page title, or bottom-right of a card or dialog).</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/Button/default.html" title="Button: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Button/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Button variant=&quot;primary&quot; iconStart=&quot;plus&quot;&gt;Create case&lt;/Button&gt;</code></pre></figure>
 <h2 id="examples">Examples</h2>
 <section class="ex" id="ex-variants"><h3 class="title-4">Variants</h3><p class="muted">Primary for the main action, secondary for the rest, tertiary for low-emphasis actions in toolbars and tables.</p><figure class="ex-stage"><iframe src="../previews/Button/variants.html" title="Button: Variants" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Button/variants.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;&gt;
@@ -66,7 +65,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>onClick</code></td><td><code>() =&gt; void; children: React.ReactNode; block?: boolean; title?: string; className?: string</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { Button } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { Button } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="Icon.html"><span class="muted">Previous</span>Icon</a><a class="pn next" href="IconButton.html"><span class="muted">Next</span>IconButton</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

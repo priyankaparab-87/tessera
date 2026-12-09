@@ -611,8 +611,9 @@ def component_page(c, props, nav_pos, examples=None):
         links = [('examples', 'Examples')] if len(examples) > 1 else []
         links += [('ex-' + e['id'], e['title']) for e in examples[1:]]
         links += [('guidelines', 'Guidelines')] + ([('props', 'Props')] if rows else []) + ([('use', 'Import')] if not c['page'] else [])
-        body.insert(2, '<nav class="toc onpage" aria-label="On this page">%s</nav>' % ''.join(
-            '<a href="#%s"%s>%s</a>' % (a, ' class="sub"' if a.startswith('ex-') else '', esc(l)) for a, l in links))
+        nav_html = '<nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p>%s</nav>' % ''.join(
+            '<a href="#%s"%s>%s</a>' % (a, ' class="sub"' if a.startswith('ex-') else '', esc(l)) for a, l in links)
+        body[2:] = ['<div class="with-rail">%s<div class="page-col">%s</div></div>' % (nav_html, '\n'.join(body[2:]))]
     pn = []
     if prev_n:
         pn.append('<a class="pn prev" href="%s.html"><span class="muted">Previous</span>%s</a>' % (prev_n, prev_n))

@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">NumberField</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-prefix-and-suffix" class="sub">Prefix and suffix</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Numeric input with stepper buttons. Values are tabular figures.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#examples">Examples</a><a href="#ex-prefix-and-suffix" class="sub">Prefix and suffix</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Numeric input with stepper buttons. Values are tabular figures.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/NumberField/default.html" title="NumberField: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/NumberField/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;NumberField label=&quot;Quantity&quot; defaultValue={250} min={0} step={50} /&gt;</code></pre></figure>
 <h2 id="examples">Examples</h2>
 <section class="ex" id="ex-prefix-and-suffix"><h3 class="title-4">Prefix and suffix</h3><p class="muted">Units go in prefix or suffix, not in the label.</p><figure class="ex-stage"><iframe src="../previews/NumberField/prefix-and-suffix.html" title="NumberField: Prefix and suffix" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/NumberField/prefix-and-suffix.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;&gt;
@@ -50,7 +49,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>onChange</code></td><td><code>(n: number) =&gt; void; min?: number; max?: number; step?: number; prefix?: string; suffix?: string; size?: &#x27;sm&#x27; | &#x27;md&#x27;; description?: string; error?: string; disabled?: boolean; className?: string</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { NumberField } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { NumberField } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="TextArea.html"><span class="muted">Previous</span>TextArea</a><a class="pn next" href="PasswordField.html"><span class="muted">Next</span>PasswordField</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

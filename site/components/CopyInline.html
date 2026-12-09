@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Data display</p>
 <h1 class="title-1">CopyInline</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-plain-text" class="sub">Plain text</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">A value with its CopyButton. IDs in mono; long values truncate with a title tooltip.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#examples">Examples</a><a href="#ex-plain-text" class="sub">Plain text</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">A value with its CopyButton. IDs in mono; long values truncate with a title tooltip.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/CopyInline/default.html" title="CopyInline: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/CopyInline/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;CopyInline value=&quot;org_7Q2M9X4KD1&quot; /&gt;</code></pre></figure>
 <h2 id="examples">Examples</h2>
 <section class="ex" id="ex-plain-text"><h3 class="title-4">Plain text</h3><p class="muted">mono={false} for values that aren't code, such as emails.</p><figure class="ex-stage"><iframe src="../previews/CopyInline/plain-text.html" title="CopyInline: Plain text" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/CopyInline/plain-text.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;CopyInline value=&quot;dana@example.com&quot; mono={false} label=&quot;Copy email&quot; /&gt;</code></pre></figure></section>
@@ -46,7 +45,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>label</code></td><td><code>string</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { CopyInline } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { CopyInline } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="CodeBlock.html"><span class="muted">Previous</span>CodeBlock</a><a class="pn next" href="DescriptionList.html"><span class="muted">Next</span>DescriptionList</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

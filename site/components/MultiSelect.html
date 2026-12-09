@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">MultiSelect</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-open" class="sub">Open</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Pick several options; selections show as removable Tags inside the field.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#examples">Examples</a><a href="#ex-open" class="sub">Open</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Pick several options; selections show as removable Tags inside the field.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/MultiSelect/default.html" title="MultiSelect: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/MultiSelect/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;MultiSelect label=&quot;Labels&quot; defaultValue={[&#x27;Refund&#x27;, &#x27;Damaged&#x27;]} options={[&#x27;Refund&#x27;, &#x27;Damaged&#x27;, &#x27;Late delivery&#x27;, &#x27;Wrong item&#x27;, &#x27;VIP&#x27;]} /&gt;</code></pre></figure>
 <h2 id="examples">Examples</h2>
 <section class="ex" id="ex-open"><h3 class="title-4">Open</h3><p class="muted">Checked options stay in the list so people can uncheck them.</p><figure class="ex-stage"><iframe src="../previews/MultiSelect/open.html" title="MultiSelect: Open" data-autoheight loading="lazy" style="height:394px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/MultiSelect/open.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;MultiSelect label=&quot;Labels&quot; open defaultValue={[&#x27;Refund&#x27;, &#x27;Damaged&#x27;]} options={[&#x27;Refund&#x27;, &#x27;Damaged&#x27;, &#x27;Late delivery&#x27;, &#x27;Wrong item&#x27;, &#x27;VIP&#x27;]} /&gt;</code></pre></figure></section>
@@ -48,7 +47,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>onChange</code></td><td><code>(v: string[]) =&gt; void; placeholder?: string; open?: boolean; className?: string</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { MultiSelect } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { MultiSelect } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="Combobox.html"><span class="muted">Previous</span>Combobox</a><a class="pn next" href="Checkbox.html"><span class="muted">Next</span>Checkbox</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

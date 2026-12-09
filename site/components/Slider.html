@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">Slider</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-disabled" class="sub">Disabled</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Choose a value from a continuous range when precision matters less than feel. Show the value beside the label; pair with NumberField when exact input is needed.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#examples">Examples</a><a href="#ex-disabled" class="sub">Disabled</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Choose a value from a continuous range when precision matters less than feel. Show the value beside the label; pair with NumberField when exact input is needed.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/Slider/default.html" title="Slider: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Slider/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Slider label=&quot;Match threshold&quot; defaultValue={70} unit=&quot;%&quot; /&gt;</code></pre></figure>
 <h2 id="examples">Examples</h2>
 <section class="ex" id="ex-disabled"><h3 class="title-4">Disabled</h3><figure class="ex-stage"><iframe src="../previews/Slider/disabled.html" title="Slider: Disabled" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Slider/disabled.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Slider label=&quot;Volume&quot; defaultValue={30} disabled /&gt;</code></pre></figure></section>
@@ -46,7 +45,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>onChange</code></td><td><code>(n: number) =&gt; void; min?: number; max?: number; step?: number; unit?: string; showValue?: boolean; disabled?: boolean; className?: string</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { Slider } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { Slider } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="Switch.html"><span class="muted">Previous</span>Switch</a><a class="pn next" href="RangeSlider.html"><span class="muted">Next</span>RangeSlider</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

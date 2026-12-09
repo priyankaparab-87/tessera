@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Navigation</p>
 <h1 class="title-1">TopNav</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Horizontal section navigation under the AppHeader, for apps with up to ~6 top-level sections. Use SideNav for more.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Horizontal section navigation under the AppHeader, for apps with up to ~6 top-level sections. Use SideNav for more.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/TopNav/default.html" title="TopNav: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/TopNav/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;TopNav defaultValue=&quot;cases&quot; items={[{ id: &#x27;over&#x27;, label: &#x27;Overview&#x27; }, { id: &#x27;cases&#x27;, label: &#x27;Cases&#x27; }, { id: &#x27;cust&#x27;, label: &#x27;Customers&#x27; }, { id: &#x27;rep&#x27;, label: &#x27;Reports&#x27; }, { id: &#x27;set&#x27;, label: &#x27;Settings&#x27; }]} /&gt;</code></pre></figure>
 <h2 id="guidelines">Guidelines</h2>
 <div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Section navigation for products with a few (≤6) top-level areas.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>More sections or nested areas → SideNav. In-page sections → Tabs.</p></div></div>
@@ -44,7 +43,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>onChange</code></td><td><code>(id: string) =&gt; void; className?: string</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { TopNav } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { TopNav } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="Tabs.html"><span class="muted">Previous</span>Tabs</a><a class="pn next" href="Breadcrumbs.html"><span class="muted">Next</span>Breadcrumbs</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

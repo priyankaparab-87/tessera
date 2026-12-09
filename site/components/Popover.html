@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Overlays</p>
 <h1 class="title-1">Popover</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Non-modal panel anchored to a trigger for small, focused tasks. Closes on outside click or Esc. Use Dialog when the task blocks the page.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Non-modal panel anchored to a trigger for small, focused tasks. Closes on outside click or Esc. Use Dialog when the task blocks the page.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/Popover/default.html" title="Popover: Default" data-autoheight loading="eager" style="height:294px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Popover/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Popover open title=&quot;Snooze case&quot; trigger={&lt;Button iconStart=&quot;clock&quot;&gt;Snooze&lt;/Button&gt;} footer={[&lt;Button key=&quot;1&quot; size=&quot;sm&quot;&gt;Cancel&lt;/Button&gt;, &lt;Button key=&quot;2&quot; size=&quot;sm&quot; variant=&quot;primary&quot;&gt;Snooze&lt;/Button&gt;]}&gt;
   &lt;Select label=&quot;Until&quot; defaultValue=&quot;Tomorrow, 09:00&quot; options={[&#x27;Tomorrow, 09:00&#x27;, &#x27;Next Monday&#x27;, &#x27;Custom…&#x27;]} /&gt;
 &lt;/Popover&gt;</code></pre></figure>
@@ -49,7 +48,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>children</code> <span class="req">required</span></td><td><code>React.ReactNode</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { Popover } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { Popover } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="MenuButton.html"><span class="muted">Previous</span>MenuButton</a><a class="pn next" href="Tooltip.html"><span class="muted">Next</span>Tooltip</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

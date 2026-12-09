@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Patterns</p>
 <h1 class="title-1">KanbanCard</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-selected-minimal" class="sub">Selected, minimal</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">A record card for boards: linked ID, priority badge, title, up to three fields, updated time and assignee.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#examples">Examples</a><a href="#ex-selected-minimal" class="sub">Selected, minimal</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">A record card for boards: linked ID, priority badge, title, up to three fields, updated time and assignee.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/KanbanCard/default.html" title="KanbanCard: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/KanbanCard/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;KanbanCard id=&quot;CS-137&quot; priority=&quot;High&quot; title=&quot;Waiting on manager approval for credit&quot; fields={[{ term: &#x27;Order&#x27;, description: &#x27;ORD-48190&#x27; }, { term: &#x27;Customer&#x27;, description: &#x27;Dana Whitfield&#x27; }]} updated=&quot;2 Sep, 10:12&quot; assignee=&quot;Lina Park&quot; /&gt;</code></pre></figure>
 <h2 id="examples">Examples</h2>
 <section class="ex" id="ex-selected-minimal"><h3 class="title-4">Selected, minimal</h3><p class="muted">Only id and title are needed.</p><figure class="ex-stage"><iframe src="../previews/KanbanCard/selected-minimal.html" title="KanbanCard: Selected, minimal" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/KanbanCard/selected-minimal.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;KanbanCard id=&quot;CS-139&quot; priority=&quot;Low&quot; title=&quot;Address change before shipping&quot; updated=&quot;4 Sep, 09:30&quot; selected /&gt;</code></pre></figure></section>
@@ -49,7 +48,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>selected</code></td><td><code>boolean</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { KanbanCard } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { KanbanCard } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="KanbanColumn.html"><span class="muted">Previous</span>KanbanColumn</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

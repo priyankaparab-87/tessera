@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">Combobox</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-open" class="sub">Open</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">A searchable single select for long lists (people, products, countries).</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#examples">Examples</a><a href="#ex-open" class="sub">Open</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">A searchable single select for long lists (people, products, countries).</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/Combobox/default.html" title="Combobox: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Combobox/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Combobox label=&quot;Assignee&quot; defaultValue=&quot;Lina Park&quot; options={[&#x27;Ana Ortiz&#x27;, &#x27;Lina Park&#x27;, &#x27;Tom Becker&#x27;, &#x27;Priya Raman&#x27;, &#x27;Dana Whitfield&#x27;]} /&gt;</code></pre></figure>
 <h2 id="examples">Examples</h2>
 <section class="ex" id="ex-open"><h3 class="title-4">Open</h3><p class="muted">Typing filters the options; arrow keys move and Enter picks.</p><figure class="ex-stage"><iframe src="../previews/Combobox/open.html" title="Combobox: Open" data-autoheight loading="lazy" style="height:384px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Combobox/open.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Combobox label=&quot;Assignee&quot; open defaultValue=&quot;Lina Park&quot; options={[&#x27;Ana Ortiz&#x27;, &#x27;Lina Park&#x27;, &#x27;Tom Becker&#x27;, &#x27;Priya Raman&#x27;, &#x27;Dana Whitfield&#x27;]} /&gt;</code></pre></figure></section>
@@ -48,7 +47,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>onChange</code></td><td><code>(v: string) =&gt; void; placeholder?: string; open?: boolean; description?: string; error?: string; className?: string</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { Combobox } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { Combobox } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="Select.html"><span class="muted">Previous</span>Select</a><a class="pn next" href="MultiSelect.html"><span class="muted">Next</span>MultiSelect</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

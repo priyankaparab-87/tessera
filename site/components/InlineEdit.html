@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">InlineEdit</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-editing" class="sub">Editing</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Edit a single value in place, on read-heavy pages. Enter saves, Esc cancels. Use a form for several fields at once.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#examples">Examples</a><a href="#ex-editing" class="sub">Editing</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Edit a single value in place, on read-heavy pages. Enter saves, Esc cancels. Use a form for several fields at once.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/InlineEdit/default.html" title="InlineEdit: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/InlineEdit/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;div className=&quot;ui&quot;&gt;Title: &lt;InlineEdit label=&quot;Title&quot; defaultValue=&quot;Refund requested for a damaged item&quot; /&gt;&lt;/div&gt;</code></pre></figure>
 <h2 id="examples">Examples</h2>
 <section class="ex" id="ex-editing"><h3 class="title-4">Editing</h3><p class="muted">The editing state, with save and cancel buttons.</p><figure class="ex-stage"><iframe src="../previews/InlineEdit/editing.html" title="InlineEdit: Editing" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/InlineEdit/editing.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;InlineEdit label=&quot;Order ID&quot; defaultValue=&quot;ORD-48213&quot; editing /&gt;</code></pre></figure></section>
@@ -46,7 +45,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>onChange</code></td><td><code>(v: string) =&gt; void; placeholder?: string; editing?: boolean; className?: string</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { InlineEdit } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { InlineEdit } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="FileUpload.html"><span class="muted">Previous</span>FileUpload</a><a class="pn next" href="Fieldset.html"><span class="muted">Next</span>Fieldset</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

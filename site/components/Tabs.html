@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Navigation</p>
 <h1 class="title-1">Tabs</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Switches between views of the same object. The selected tab gets <code>text-accent</code> and a 3px <code>accent</code> bar.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Switches between views of the same object. The selected tab gets <code>text-accent</code> and a 3px <code>accent</code> bar.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/Tabs/default.html" title="Tabs: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Tabs/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Tabs label=&quot;Customer records&quot; defaultValue=&quot;cases&quot; items={[
   { id: &#x27;orders&#x27;, label: &#x27;Orders&#x27;, count: 7 }, { id: &#x27;notes&#x27;, label: &#x27;Notes&#x27; }, { id: &#x27;quotes&#x27;, label: &#x27;Quotes&#x27; },
   { id: &#x27;cases&#x27;, label: &#x27;Cases&#x27;, count: 5 }, { id: &#x27;addresses&#x27;, label: &#x27;Addresses&#x27;, count: 4 },
@@ -48,7 +47,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>onChange</code></td><td><code>(id: string) =&gt; void; label?: string; size?: &#x27;sm&#x27; | &#x27;md&#x27;; className?: string</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { Tabs } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { Tabs } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="EmptyState.html"><span class="muted">Previous</span>EmptyState</a><a class="pn next" href="TopNav.html"><span class="muted">Next</span>TopNav</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

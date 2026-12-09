@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Feedback</p>
 <h1 class="title-1">ProgressBar</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-warning" class="sub">Warning</a><a href="#ex-indeterminate" class="sub">Indeterminate</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Shows progress of a task or how full something is. Use <code>indeterminate</code> when duration is unknown; tones only when the value itself is a warning.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#examples">Examples</a><a href="#ex-warning" class="sub">Warning</a><a href="#ex-indeterminate" class="sub">Indeterminate</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Shows progress of a task or how full something is. Use <code>indeterminate</code> when duration is unknown; tones only when the value itself is a warning.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/ProgressBar/default.html" title="ProgressBar: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/ProgressBar/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;ProgressBar label=&quot;Import customers&quot; value={64} description=&quot;1,280 of 2,000 rows&quot; /&gt;</code></pre></figure>
 <h2 id="examples">Examples</h2>
 <section class="ex" id="ex-warning"><h3 class="title-4">Warning</h3><figure class="ex-stage"><iframe src="../previews/ProgressBar/warning.html" title="ProgressBar: Warning" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/ProgressBar/warning.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;ProgressBar label=&quot;Storage&quot; value={92} tone=&quot;warning&quot; /&gt;</code></pre></figure></section>
@@ -50,7 +49,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>indeterminate</code></td><td><code>boolean</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { ProgressBar } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { ProgressBar } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="Banner.html"><span class="muted">Previous</span>Banner</a><a class="pn next" href="Spinner.html"><span class="muted">Next</span>Spinner</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

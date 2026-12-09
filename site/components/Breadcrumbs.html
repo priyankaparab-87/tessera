@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Navigation</p>
 <h1 class="title-1">Breadcrumbs</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Shows where the page sits and links back up. The last item is the current page, unlinked and in <code>ui-strong</code>.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Shows where the page sits and links back up. The last item is the current page, unlinked and in <code>ui-strong</code>.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/Breadcrumbs/default.html" title="Breadcrumbs: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Breadcrumbs/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Breadcrumbs items={[{ label: &#x27;Dashboard&#x27;, href: &#x27;#&#x27; }, { label: &#x27;Northwind&#x27;, href: &#x27;#&#x27; }, { label: &#x27;Dana Whitfield&#x27;, href: &#x27;#&#x27; }, { label: &#x27;Cases&#x27; }]} /&gt;</code></pre></figure>
 <h2 id="guidelines">Guidelines</h2>
 <div class="doc"><ul><li>Place at the top-left of the content, above the page title.</li><li>The last item matches the page or tab the user is on.</li></ul></div>
@@ -42,7 +41,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>items</code> <span class="req">required</span></td><td><code>Array&lt;{ label: string; href?: string }&gt;</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { Breadcrumbs } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { Breadcrumbs } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="TopNav.html"><span class="muted">Previous</span>TopNav</a><a class="pn next" href="Pagination.html"><span class="muted">Next</span>Pagination</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

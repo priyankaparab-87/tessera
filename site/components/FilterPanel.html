@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Patterns</p>
 <h1 class="title-1">FilterPanel</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Side panel of grouped filters for advanced filtering. Opens from FilterBar's “More filters”; applies on “Apply filters”.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Side panel of grouped filters for advanced filtering. Opens from FilterBar's “More filters”; applies on “Apply filters”.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/FilterPanel/default.html" title="FilterPanel: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/FilterPanel/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;FilterPanel groups={[
   { id: &#x27;s&#x27;, title: &#x27;Status&#x27;, options: [&#x27;Open&#x27;, &#x27;In progress&#x27;, &#x27;Waiting for customer&#x27;, &#x27;Closed&#x27;], selected: [&#x27;Open&#x27;, &#x27;In progress&#x27;] },
   { id: &#x27;c&#x27;, title: &#x27;Channel&#x27;, options: [&#x27;Email&#x27;, &#x27;Phone&#x27;, &#x27;Chat&#x27;] },
@@ -47,7 +46,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>applyLabel</code></td><td><code>string</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { FilterPanel } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { FilterPanel } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="FilterBar.html"><span class="muted">Previous</span>FilterBar</a><a class="pn next" href="KanbanColumn.html"><span class="muted">Next</span>KanbanColumn</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

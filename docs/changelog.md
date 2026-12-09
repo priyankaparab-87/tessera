@@ -14,6 +14,7 @@ What changed in Tessera each week, newest first, summarised per component or acr
 ### Docs site
 - Component pages are redesigned. Each page opens with a live example, then shows every variant and state as its own labelled example with a short note. Each example has **Show code**, **Copy** and **Open**, and its frame fits its content, so there's no scrolling inside the previews.
 - Guidance is laid out as When to use / Use something else and Do / Don't cards, followed by the props and the import line.
+- Pages now use the full width of the screen, centred, instead of a narrow column on the left. On wide screens, component pages list their sections in an **On this page** column on the right that follows you as you scroll.
 
 ## Week of 23 Nov 2026
 

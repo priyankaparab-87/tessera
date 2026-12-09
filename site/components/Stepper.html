@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Navigation</p>
 <h1 class="title-1">Stepper</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-vertical" class="sub">Vertical</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Shows progress through a multi-step flow. Horizontal for wizards (3–6 steps), vertical for process status. Steps are nouns.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#examples">Examples</a><a href="#ex-vertical" class="sub">Vertical</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Shows progress through a multi-step flow. Horizontal for wizards (3–6 steps), vertical for process status. Steps are nouns.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/Stepper/horizontal.html" title="Stepper: Horizontal" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Stepper/horizontal.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Stepper current={1} steps={[{ label: &#x27;Customer&#x27; }, { label: &#x27;Items&#x27; }, { label: &#x27;Resolution&#x27; }, { label: &#x27;Review&#x27; }]} /&gt;</code></pre></figure>
 <h2 id="examples">Examples</h2>
 <section class="ex" id="ex-vertical"><h3 class="title-4">Vertical</h3><p class="muted">Descriptions add a timestamp or status under each step.</p><figure class="ex-stage"><iframe src="../previews/Stepper/vertical.html" title="Stepper: Vertical" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Stepper/vertical.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Stepper orientation=&quot;vertical&quot; current={2} steps={[{ label: &#x27;Request received&#x27;, description: &#x27;1 Sep, 08:56&#x27; }, { label: &#x27;Approved&#x27;, description: &#x27;2 Sep, 10:12&#x27; }, { label: &#x27;Replacement shipping&#x27;, description: &#x27;In progress&#x27; }, { label: &#x27;Closed&#x27; }]} /&gt;</code></pre></figure></section>
@@ -45,7 +44,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>orientation</code></td><td><code>&#x27;horizontal&#x27; | &#x27;vertical&#x27;</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { Stepper } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { Stepper } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="Pagination.html"><span class="muted">Previous</span>Pagination</a><a class="pn next" href="Accordion.html"><span class="muted">Next</span>Accordion</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

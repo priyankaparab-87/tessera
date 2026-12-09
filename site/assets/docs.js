@@ -124,3 +124,18 @@
     });
   });
 })();
+
+/* Highlight the section in view in the "On this page" rail */
+(function () {
+  var nav = document.querySelector('.with-rail > .onpage');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  function update() {
+    var y = window.innerHeight * 0.3, cur = targets[0];
+    targets.forEach(function (t) { if (t.getBoundingClientRect().top <= y) cur = t; });
+    links.forEach(function (a) { a.classList.toggle('is-active', cur && a.getAttribute('href') === '#' + cur.id); });
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();

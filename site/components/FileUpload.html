@@ -31,8 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">FileUpload</h1>
-<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-with-files" class="sub">With files</a><a href="#ex-error" class="sub">Error</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
-<p class="lede">Drop zone plus file list with progress and errors.</p>
+<div class="with-rail"><nav class="toc onpage" aria-label="On this page"><p class="onpage-label">On this page</p><a href="#examples">Examples</a><a href="#ex-with-files" class="sub">With files</a><a href="#ex-error" class="sub">Error</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav><div class="page-col"><p class="lede">Drop zone plus file list with progress and errors.</p>
 <figure class="ex-stage is-hero"><iframe src="../previews/FileUpload/default.html" title="FileUpload: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/FileUpload/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;FileUpload label=&quot;Attachments&quot; multiple hint=&quot;PDF, JPG or PNG up to 10 MB&quot; /&gt;</code></pre></figure>
 <h2 id="examples">Examples</h2>
 <section class="ex" id="ex-with-files"><h3 class="title-4">With files</h3><p class="muted">Each file shows its size; one still uploading shows progress.</p><figure class="ex-stage"><iframe src="../previews/FileUpload/with-files.html" title="FileUpload: With files" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/FileUpload/with-files.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;FileUpload label=&quot;Attachments&quot; multiple hint=&quot;PDF, JPG or PNG up to 10 MB&quot;
@@ -55,7 +54,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>onChange</code></td><td><code>(files: any) =&gt; void; error?: string; className?: string</code></td></tr>
 </tbody></table></div>
 <h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
-import { FileUpload } from &#x27;tessera-design-system&#x27;;</code></pre>
+import { FileUpload } from &#x27;tessera-design-system&#x27;;</code></pre></div></div>
 <div class="pager"><a class="pn prev" href="TimePicker.html"><span class="muted">Previous</span>TimePicker</a><a class="pn next" href="InlineEdit.html"><span class="muted">Next</span>InlineEdit</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

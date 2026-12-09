@@ -29,7 +29,7 @@ code { font: var(--text-mono); font-family: var(--font-mono); font-size: 13px; b
 .side a { display: block; padding: 5px var(--space-8); border-radius: var(--radius-md); color: var(--text-subtle); text-decoration: none; font: var(--text-ui); font-family: var(--font-sans); }
 .side a:hover { background: var(--surface-hover); color: var(--text); }
 .side a[aria-current="page"] { background: var(--accent-subtle); color: var(--text-accent); font-weight: 600; }
-.main { padding: var(--space-32) var(--space-32) var(--space-48); max-width: 960px; width: 100%; }
+.main { padding: var(--space-32) var(--space-40, 40px) var(--space-48); max-width: 1360px; width: 100%; margin: 0 auto; }
 
 /* Type in docs */
 .main h1 { margin: 0 0 var(--space-12); }
@@ -128,6 +128,7 @@ pre.code code { background: none; padding: 0; white-space: pre; overflow-wrap: n
 .changelog { list-style: none; margin: var(--space-8) 0 0; padding: 0; }
 .cl-day { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--space-16); position: relative; padding-bottom: var(--space-24); }
 .cl-day::before { content: ""; position: absolute; left: 139px; top: 16px; bottom: 0; width: 1px; background: var(--border); }
+.main .cl-day { max-width: 960px; }
 .cl-day:last-child::before { bottom: var(--space-24); }
 .changelog .cl-date { margin: 0; padding-top: 12px; font: 600 14px/20px var(--font-sans); color: var(--text-subtle); font-family: var(--font-numeric, var(--font-sans)); font-variant-numeric: tabular-nums; }
 .cl-entries { display: flex; flex-direction: column; gap: var(--space-12); padding-left: var(--space-16); }
@@ -179,3 +180,16 @@ pre.code code { background: none; padding: 0; white-space: pre; overflow-wrap: n
 .dd.is-dont { border-top: 3px solid var(--critical); }
 .onpage { margin: 0 0 var(--space-16); }
 .onpage a.sub { padding-left: var(--space-12); }
+
+/* Wide layout: content uses the width; "On this page" sits in a right rail */
+.onpage-label { display: none; }
+@media (min-width: 1280px) {
+  .with-rail { display: grid; grid-template-columns: minmax(0, 1fr) 184px; gap: var(--space-48); align-items: start; }
+  .with-rail > .page-col { grid-column: 1; grid-row: 1; min-width: 0; }
+  .with-rail > .onpage { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--header-height) + var(--space-32)); display: flex; flex-direction: column; gap: 2px; margin: 0; padding-left: var(--space-12); border-left: 1px solid var(--border); max-height: calc(100vh - var(--header-height) - 64px); overflow-y: auto; }
+  .with-rail > .onpage .onpage-label { display: block; margin: 0 0 var(--space-8); font: var(--text-small-strong); font-family: var(--font-sans); color: var(--text-muted); }
+  .with-rail > .onpage a { display: block; padding: 3px 0; color: var(--text-subtle); text-decoration: none; font: var(--text-ui); font-family: var(--font-sans); }
+  .with-rail > .onpage a.sub { padding-left: var(--space-12); }
+  .with-rail > .onpage a:hover { color: var(--text); }
+  .with-rail > .onpage a.is-active { color: var(--text-accent); font-weight: 600; }
+}
