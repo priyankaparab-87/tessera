@@ -115,7 +115,7 @@ Tessera ships four accents and four typefaces. Both are independent of light and
 
 ## Components
 - **Actions:** Button, IconButton, ButtonGroup, SplitButton, ToggleButton, SegmentedControl, Link, CopyButton
-- **Forms:** TextField, TextArea, NumberField, PasswordField, SearchField, Select, Combobox, MultiSelect, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, Slider, Calendar, DatePicker, DateRangePicker, TimePicker, FileUpload, InlineEdit, Fieldset
+- **Forms:** TextField, TextArea, NumberField, PasswordField, SearchField, Select, Combobox, MultiSelect, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, Slider, RangeSlider, Calendar, DatePicker, DateRangePicker, TimePicker, FileUpload, InlineEdit, Fieldset
 - **Overlays:** Menu, MenuButton, Popover, Tooltip, Dialog, ConfirmDialog, Drawer, Toast, CommandPalette
 - **Feedback:** Alert, Banner, ProgressBar, Spinner, Skeleton, EmptyState
 - **Navigation:** Tabs, TopNav, Breadcrumbs, Pagination, Stepper, Accordion, TreeView
@@ -151,6 +151,7 @@ For people and agents alike: find the need, pick the component, then follow its 
 | Pick one of many (searchable) | Combobox |
 | Pick several of many | MultiSelect (8+) · CheckboxGroup (fewer, visible) |
 | Enter text | TextField · TextArea · PasswordField · NumberField (quantities) |
+| Pick a number in a range | Slider (one value) · RangeSlider (a minimum and a maximum) |
 | Enter a date or time | DatePicker · DateRangePicker · TimePicker · Calendar (inline) |
 | Search or filter a list | SearchField · FilterBar (2–4 filters) · FilterPanel (5+) |
 | Show many records to compare | Table (+ TableToolbar, Pagination) |

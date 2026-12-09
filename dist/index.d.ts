@@ -206,6 +206,9 @@ export interface DateRangePickerProps { label?: string; value?: [Date | null, Da
   today?: Date; className?: string }
 export interface TimePickerProps { label?: string; value?: string; defaultValue?: string; onChange?: (t: string) => void; step?: number; startHour?: number; endHour?: number; open?: boolean; className?: string }
 export interface SliderProps { label?: string; value?: number; defaultValue?: number; onChange?: (n: number) => void; min?: number; max?: number; step?: number; unit?: string; showValue?: boolean; disabled?: boolean; className?: string }
+export interface RangeSliderProps { label?: string; value?: [number, number]; defaultValue?: [number, number]; onChange?: (range: [number, number]) => void; min?: number; max?: number; step?: number; unit?: string;
+  /** Formats each end for the label and screen readers, e.g. (n) => '€' + n.toLocaleString(). Defaults to the number plus unit. */ format?: (n: number) => string;
+  showValue?: boolean; disabled?: boolean; description?: string; className?: string }
 export interface FileUploadProps { label?: string; multiple?: boolean; accept?: string; hint?: string; files?: Array<{ name: string; size?: number; progress?: number; error?: string }>; onChange?: (files: any) => void; error?: string; className?: string }
 export interface InlineEditProps { label: string; value?: string; defaultValue?: string; onChange?: (v: string) => void; placeholder?: string; editing?: boolean; className?: string }
 export interface MenuProps { items: MenuItem[]; onSelect?: (id: string) => void; onClose?: (reason: string) => void; autoFocus?: boolean; label?: string; id?: string; width?: number; className?: string }
@@ -377,6 +380,14 @@ export declare const TimePicker: React.FC<TimePickerProps>;
  * Don't: Don't use it for ranges with more than ~100 meaningful steps.
  */
 export declare const Slider: React.FC<SliderProps>;
+/** Use: Pick a minimum and a maximum on one track: an amount range, a price band, a size range.
+ * Instead: One value → Slider. Exact numbers people type → two NumberFields. Dates → DateRangePicker.
+ * Do: Show the selected range (`showValue`, on by default) and pass `format` for currency or units.
+ * Do: Pick a `step` that gives about 10–20 stops; say in the label when the top end means "and above".
+ * Don't: Don't use it for ranges with more than ~100 meaningful steps.
+ * Don't: Don't hide the range text; the handles alone don't say the values.
+ */
+export declare const RangeSlider: React.FC<RangeSliderProps>;
 /** Use: Attach one or more files with drag and drop.
  * Instead: Pick from files already in the system → Combobox or List.
  * Do: Say accepted types and size limits in `hint`.

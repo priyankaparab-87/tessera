@@ -1,0 +1,17 @@
+<!-- @dsCard group="Forms" height=110 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>RangeSlider preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tessera, h = React.createElement;
+  var root = ReactDOM.createRoot(document.getElementById('root'));
+  function render(el) { root.render(el); }
+  function eur(n) { return '€' + n.toLocaleString('en-GB') + (n === 10000 ? '+' : ''); }
+  render(h('div',{style:{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:'16px',padding:'16px',alignItems:'start'}},
+    h(T.RangeSlider,{label:'Amount',min:0,max:10000,step:1000,defaultValue:[2000,6000],format:eur}),
+    h(T.RangeSlider,{label:'Discount',defaultValue:[10,40],unit:'%',disabled:true})));
+</script>
+</body>
+</html>

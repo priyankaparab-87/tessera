@@ -298,6 +298,20 @@ html, body { margin: 0; background: var(--bg-page); color: var(--text); font-fam
 .ts-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); margin-top: -6px; box-shadow: var(--shadow-sm); }
 .ts-slider::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
 .ts-slider:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
+.ts-range { position: relative; height: 20px; }
+.ts-range__track { position: absolute; left: 0; right: 0; top: 8px; height: 4px; border-radius: var(--radius-pill); background: linear-gradient(to right, var(--surface-muted) var(--ts-lo), var(--accent) var(--ts-lo), var(--accent) var(--ts-hi), var(--surface-muted) var(--ts-hi)); }
+.ts-range__input { position: absolute; inset: 0; width: 100%; height: 20px; margin: 0; background: none; -webkit-appearance: none; appearance: none; pointer-events: none; }
+.ts-range__input--lo { z-index: 1; } .ts-range__input--hi { z-index: 2; } .ts-range.is-lo-top .ts-range__input--lo { z-index: 3; }
+.ts-range__input::-webkit-slider-runnable-track { height: 20px; background: none; }
+.ts-range__input::-moz-range-track { background: none; }
+.ts-range__input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); box-sizing: border-box; box-shadow: var(--shadow-sm); cursor: pointer; }
+.ts-range__input::-moz-range-thumb { pointer-events: auto; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); cursor: pointer; }
+.ts-range__input:focus-visible { outline: none; }
+.ts-range__input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ts-range__input:focus-visible::-moz-range-thumb { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ts-range.is-disabled .ts-range__track { background: var(--surface-muted); }
+.ts-range.is-disabled .ts-range__input::-webkit-slider-thumb { border-color: var(--border-control); cursor: not-allowed; }
+.ts-range.is-disabled .ts-range__input::-moz-range-thumb { border-color: var(--border-control); cursor: not-allowed; }
 
 /* File upload */
 .ts-upload { display: flex; flex-direction: column; gap: var(--space-8); }

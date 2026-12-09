@@ -4,6 +4,9 @@ What changed in Tessera each week, newest first, summarised per component or acr
 
 ## Week of 7 Dec 2026
 
+### RangeSlider
+- New component: a slider with two handles for picking a minimum and a maximum, such as an amount range in a filter bar. The selected range shows beside the label, and `format` sets how each end reads (currency, units, "and above").
+
 ### Design system
 - Tessera is now an npm package, `tessera-design-system`. Install it with `npm install github:priyankaparab-87/tessera#v0.1.0`, import `tessera-design-system/styles.css` once and import components by name, with TypeScript types included. No more copying files or putting React on `window`.
 - For pages without a build step, the same files load from the jsDelivr CDN.
