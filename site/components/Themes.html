@@ -31,7 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Foundations</p>
 <h1 class="title-1">Themes</h1>
-<div class="preview"><iframe src="../previews/Themes.html" title="Themes live preview" style="height:620px"></iframe><a class="preview-open" href="../previews/Themes.html">Open preview on its own</a></div>
+<div class="preview"><iframe data-autoheight src="../previews/Themes.html" title="Themes live preview" style="height:620px"></iframe><a class="preview-open" href="../previews/Themes.html">Open preview on its own</a></div>
 <div class="doc"><p>Switches for the accent colour and typeface, with a live WCAG check of every accent pair.</p>
 <ul><li>Pick an accent (Indigo, Cobalt, Teal, Graphite), a typeface (Geist, IBM Plex, Inter, System UI) and a mode. The accent and typeface you pick carry over to the other previews in this browser.</li><li>The table on the right measures the rendered colours, so it shows the real ratio for whatever is on screen. Text pairs need 4.5:1; controls, the selected-tab bar and focus rings need 3:1.</li><li>In your own app, set <code>data-accent</code> and <code>data-font</code> on <code>&lt;html&gt;</code>, or call <code>Tessera.setTheme({ accent, font })</code>. See "Accent and typeface options" in the README.</li><li>In Figma, switch the Accent and Typeface variable modes on a frame.</li></ul></div>
 <div class="pager"><a class="pn next" href="Icon.html"><span class="muted">Next</span>Icon</a></div>

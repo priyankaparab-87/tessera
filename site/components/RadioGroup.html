@@ -31,17 +31,21 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">RadioGroup</h1>
-<div class="preview"><iframe src="../previews/RadioGroup.html" title="RadioGroup live preview" style="height:170px"></iframe><a class="preview-open" href="../previews/RadioGroup.html">Open preview on its own</a></div>
-<div class="doc"><p>Pick exactly one of 2–6 visible options. Use Select for longer lists.</p>
-<ul><li>Always preselect a sensible default unless the choice must be deliberate.</li><li>Add a <code>description</code> per option when the consequence differs.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Pick exactly one of 2–6 options that people should compare before choosing.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>More options → Select. View switching → SegmentedControl. On/off → Switch.</p>
-<h2 id="do">Do</h2>
-<ul><li>Preselect the safest or most common option when there is one.</li><li>Keep option labels parallel in grammar and length.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't use horizontal layout for long labels.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-horizontal" class="sub">Horizontal</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Pick exactly one of 2–6 visible options. Use Select for longer lists.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/RadioGroup/default.html" title="RadioGroup: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/RadioGroup/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;RadioGroup label=&quot;Refund method&quot; defaultValue=&quot;orig&quot; options={[
+  { value: &#x27;orig&#x27;, label: &#x27;Original payment&#x27;, description: &#x27;3–5 business days&#x27; },
+  { value: &#x27;credit&#x27;, label: &#x27;Store credit&#x27;, description: &#x27;Available immediately&#x27; },
+  { value: &#x27;none&#x27;, label: &#x27;No refund&#x27;, disabled: true },
+]} /&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-horizontal"><h3 class="title-4">Horizontal</h3><p class="muted">orientation="horizontal" for two or three short options.</p><figure class="ex-stage"><iframe src="../previews/RadioGroup/horizontal.html" title="RadioGroup: Horizontal" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/RadioGroup/horizontal.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;RadioGroup label=&quot;Priority&quot; orientation=&quot;horizontal&quot; defaultValue=&quot;m&quot; options={[
+  { value: &#x27;l&#x27;, label: &#x27;Low&#x27; }, { value: &#x27;m&#x27;, label: &#x27;Medium&#x27; }, { value: &#x27;h&#x27;, label: &#x27;High&#x27; },
+]} /&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Always preselect a sensible default unless the choice must be deliberate.</li><li>Add a <code>description</code> per option when the consequence differs.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Pick exactly one of 2–6 options that people should compare before choosing.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>More options → Select. View switching → SegmentedControl. On/off → Switch.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Preselect the safest or most common option when there is one.</li><li>Keep option labels parallel in grammar and length.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't use horizontal layout for long labels.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>label</code></td><td><code>string</code></td></tr>
 <tr><td><code>options</code> <span class="req">required</span></td><td><code>Array&lt;{ value: string; label: string; description?: string; disabled?: boolean }&gt;</code></td></tr>
@@ -49,8 +53,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>defaultValue</code></td><td><code>string</code></td></tr>
 <tr><td><code>onChange</code></td><td><code>(v: string) =&gt; void; orientation?: &#x27;vertical&#x27; | &#x27;horizontal&#x27;; description?: string; error?: string; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { RadioGroup } = window.Tessera;
-const el = React.createElement(RadioGroup, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { RadioGroup } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="Radio.html"><span class="muted">Previous</span>Radio</a><a class="pn next" href="Switch.html"><span class="muted">Next</span>Switch</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

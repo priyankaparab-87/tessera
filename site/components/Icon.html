@@ -31,7 +31,7 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Foundations</p>
 <h1 class="title-1">Icon</h1>
-<div class="preview"><iframe src="../previews/Icon.html" title="Icon live preview" style="height:200px"></iframe><a class="preview-open" href="../previews/Icon.html">Open preview on its own</a></div>
+<div class="preview"><iframe data-autoheight src="../previews/Icon.html" title="Icon live preview" style="height:200px"></iframe><a class="preview-open" href="../previews/Icon.html">Open preview on its own</a></div>
 <div class="doc"><p>Outline icons on a 24px grid with a 1.5px stroke and round caps; they paint with <code>currentColor</code>, so set the colour on the parent.</p>
 <ul><li>Sizes: 16 inside small controls and badges, 20 in buttons, fields and navigation (the default), 24 for standalone icons.</li><li>Colour: inherit <code>text-subtle</code> for neutral icons; status icons take <code>info</code>, <code>success</code>, <code>warning</code> or <code>critical</code> and always sit beside a word.</li><li>Pass <code>label</code> only when the icon stands alone and means something; decorative icons stay hidden from screen readers.</li><li>Use only names from <code>Icon.names</code>. A missing glyph renders <code>placeholder</code>: ask for the icon to be added rather than drawing one inline.</li></ul>
 <h2 id="when-to-use">When to use</h2>
@@ -47,8 +47,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>size</code></td><td><code>16 | 20 | 24 | number</code></td></tr>
 <tr><td><code>label</code></td><td><code>string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { Icon } = window.Tessera;
-const el = React.createElement(Icon, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { Icon } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="Themes.html"><span class="muted">Previous</span>Themes</a><a class="pn next" href="Button.html"><span class="muted">Next</span>Button</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

@@ -31,23 +31,21 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Data display</p>
 <h1 class="title-1">AvatarGroup</h1>
-<div class="preview"><iframe src="../previews/AvatarGroup.html" title="AvatarGroup live preview" style="height:70px"></iframe><a class="preview-open" href="../previews/AvatarGroup.html">Open preview on its own</a></div>
-<div class="doc"><p>Overlapping avatars for watchers or participants, with a “+N” for the rest.</p>
-<h2 id="when-to-use">When to use</h2>
-<p>Show several participants or watchers compactly.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>One person → Avatar.</p>
-<h2 id="do">Do</h2>
-<ul><li>Keep <code>max</code> at 3–5; the rest become “+N”.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't use it when people need to see every name; use a List.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-max-and-size" class="sub">Max and size</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Overlapping avatars for watchers or participants, with a “+N” for the rest.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/AvatarGroup/default.html" title="AvatarGroup: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/AvatarGroup/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;AvatarGroup names={[&#x27;Ana Ortiz&#x27;, &#x27;Lina Park&#x27;, &#x27;Tom Becker&#x27;, &#x27;Priya Raman&#x27;, &#x27;Dana Whitfield&#x27;, &#x27;Sam Lee&#x27;]} /&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-max-and-size"><h3 class="title-4">Max and size</h3><p class="muted">max sets how many show before the +N count.</p><figure class="ex-stage"><iframe src="../previews/AvatarGroup/max-and-size.html" title="AvatarGroup: Max and size" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/AvatarGroup/max-and-size.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;AvatarGroup size={24} max={3} names={[&#x27;Ana Ortiz&#x27;, &#x27;Lina Park&#x27;, &#x27;Tom Becker&#x27;, &#x27;Priya Raman&#x27;]} /&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Show several participants or watchers compactly.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>One person → Avatar.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Keep <code>max</code> at 3–5; the rest become “+N”.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't use it when people need to see every name; use a List.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>names</code> <span class="req">required</span></td><td><code>string[]</code></td></tr>
 <tr><td><code>max</code></td><td><code>number</code></td></tr>
 <tr><td><code>size</code></td><td><code>number</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { AvatarGroup } = window.Tessera;
-const el = React.createElement(AvatarGroup, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { AvatarGroup } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="Avatar.html"><span class="muted">Previous</span>Avatar</a><a class="pn next" href="Kbd.html"><span class="muted">Next</span>Kbd</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

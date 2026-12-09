@@ -31,25 +31,29 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Actions</p>
 <h1 class="title-1">SegmentedControl</h1>
-<div class="preview"><iframe src="../previews/SegmentedControl.html" title="SegmentedControl live preview" style="height:120px"></iframe><a class="preview-open" href="../previews/SegmentedControl.html">Open preview on its own</a></div>
-<div class="doc"><p>Switches between 2–5 mutually exclusive views or modes of the same content.</p>
-<ul><li>Use for view switches (List / Board) and short ranges (7d / 30d). Use Tabs to move between different content.</li><li>Labels are one word; icons optional.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Switch between 2–5 views of the same content: List / Board / Calendar, Day / Week / Month.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Switching different content or pages → Tabs. Choosing a form value → RadioGroup. More than 5 options → Select.</p>
-<h2 id="do">Do</h2>
-<ul><li>Keep labels to one or two words and equal in importance.</li><li>Use <code>iconOnly</code> only with well-known icons, and pass labels for tooltips.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't use it for actions; every segment is a state.</li><li>Don't put it in a form as an input; use RadioGroup.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-small" class="sub">Small</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Switches between 2–5 mutually exclusive views or modes of the same content.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/SegmentedControl/default.html" title="SegmentedControl: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/SegmentedControl/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;SegmentedControl label=&quot;View&quot; defaultValue=&quot;board&quot; items={[
+  { id: &#x27;list&#x27;, label: &#x27;List&#x27;, icon: &#x27;list&#x27; },
+  { id: &#x27;board&#x27;, label: &#x27;Board&#x27;, icon: &#x27;board&#x27; },
+  { id: &#x27;cal&#x27;, label: &#x27;Calendar&#x27;, icon: &#x27;calendar&#x27; },
+]} /&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-small"><h3 class="title-4">Small</h3><p class="muted">size="sm" in toolbars and chart headers.</p><figure class="ex-stage"><iframe src="../previews/SegmentedControl/small.html" title="SegmentedControl: Small" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/SegmentedControl/small.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;SegmentedControl label=&quot;Range&quot; size=&quot;sm&quot; defaultValue=&quot;30&quot; items={[
+  { id: &#x27;7&#x27;, label: &#x27;7d&#x27; }, { id: &#x27;30&#x27;, label: &#x27;30d&#x27; }, { id: &#x27;90&#x27;, label: &#x27;90d&#x27; }, { id: &#x27;all&#x27;, label: &#x27;All&#x27; },
+]} /&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Use for view switches (List / Board) and short ranges (7d / 30d). Use Tabs to move between different content.</li><li>Labels are one word; icons optional.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Switch between 2–5 views of the same content: List / Board / Calendar, Day / Week / Month.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Switching different content or pages → Tabs. Choosing a form value → RadioGroup. More than 5 options → Select.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Keep labels to one or two words and equal in importance.</li><li>Use <code>iconOnly</code> only with well-known icons, and pass labels for tooltips.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't use it for actions; every segment is a state.</li><li>Don't put it in a form as an input; use RadioGroup.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>items</code> <span class="req">required</span></td><td><code>Array&lt;{ id: string; label: string; icon?: string; disabled?: boolean }&gt;</code></td></tr>
 <tr><td><code>value</code></td><td><code>string</code></td></tr>
 <tr><td><code>defaultValue</code></td><td><code>string</code></td></tr>
 <tr><td><code>onChange</code></td><td><code>(id: string) =&gt; void; size?: &#x27;sm&#x27; | &#x27;md&#x27;; iconOnly?: boolean; label?: string; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { SegmentedControl } = window.Tessera;
-const el = React.createElement(SegmentedControl, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { SegmentedControl } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="ToggleButton.html"><span class="muted">Previous</span>ToggleButton</a><a class="pn next" href="Link.html"><span class="muted">Next</span>Link</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

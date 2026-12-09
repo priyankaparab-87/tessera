@@ -31,17 +31,15 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">Combobox</h1>
-<div class="preview"><iframe src="../previews/Combobox.html" title="Combobox live preview" style="height:280px"></iframe><a class="preview-open" href="../previews/Combobox.html">Open preview on its own</a></div>
-<div class="doc"><p>A searchable single select for long lists (people, products, countries).</p>
-<ul><li>Typing filters; the selected option shows a check.</li><li>Use Select for under ~15 options that don't need search.</li><li>Keyboard: ↓ opens and moves, ↑ moves, Enter picks, Esc closes. The input points at the active option (<code>aria-activedescendant</code>).</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Pick one option from a long list (15+) by typing: customers, countries, assignees.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Short list → Select. Several values → MultiSelect.</p>
-<h2 id="do">Do</h2>
-<ul><li>Match anywhere in the label, not only the start.</li><li>Show an empty state (“No matches”) when nothing fits.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't allow free text unless the field really accepts new values.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-open" class="sub">Open</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">A searchable single select for long lists (people, products, countries).</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/Combobox/default.html" title="Combobox: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Combobox/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Combobox label=&quot;Assignee&quot; defaultValue=&quot;Lina Park&quot; options={[&#x27;Ana Ortiz&#x27;, &#x27;Lina Park&#x27;, &#x27;Tom Becker&#x27;, &#x27;Priya Raman&#x27;, &#x27;Dana Whitfield&#x27;]} /&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-open"><h3 class="title-4">Open</h3><p class="muted">Typing filters the options; arrow keys move and Enter picks.</p><figure class="ex-stage"><iframe src="../previews/Combobox/open.html" title="Combobox: Open" data-autoheight loading="lazy" style="height:384px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Combobox/open.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Combobox label=&quot;Assignee&quot; open defaultValue=&quot;Lina Park&quot; options={[&#x27;Ana Ortiz&#x27;, &#x27;Lina Park&#x27;, &#x27;Tom Becker&#x27;, &#x27;Priya Raman&#x27;, &#x27;Dana Whitfield&#x27;]} /&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Typing filters; the selected option shows a check.</li><li>Use Select for under ~15 options that don't need search.</li><li>Keyboard: ↓ opens and moves, ↑ moves, Enter picks, Esc closes. The input points at the active option (<code>aria-activedescendant</code>).</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Pick one option from a long list (15+) by typing: customers, countries, assignees.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Short list → Select. Several values → MultiSelect.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Match anywhere in the label, not only the start.</li><li>Show an empty state (“No matches”) when nothing fits.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't allow free text unless the field really accepts new values.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>label</code></td><td><code>string</code></td></tr>
 <tr><td><code>options</code> <span class="req">required</span></td><td><code>Array&lt;string | { value: string; label: string }&gt;</code></td></tr>
@@ -49,8 +47,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>defaultValue</code></td><td><code>string</code></td></tr>
 <tr><td><code>onChange</code></td><td><code>(v: string) =&gt; void; placeholder?: string; open?: boolean; description?: string; error?: string; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { Combobox } = window.Tessera;
-const el = React.createElement(Combobox, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { Combobox } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="Select.html"><span class="muted">Previous</span>Select</a><a class="pn next" href="MultiSelect.html"><span class="muted">Next</span>MultiSelect</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

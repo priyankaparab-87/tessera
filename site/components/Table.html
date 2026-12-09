@@ -31,23 +31,54 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Data display</p>
 <h1 class="title-1">Table</h1>
-<div class="preview"><iframe src="../previews/Table.html" title="Table live preview" style="height:300px"></iframe><a class="preview-open" href="../previews/Table.html">Open preview on its own</a></div>
-<div class="doc"><p>A data table for scanning and comparing records.</p>
-<ul><li><code>columns</code>: key, label, optional <code>render</code>, <code>align</code>, <code>width</code>, <code>sortable</code> (+ <code>sortValue</code>). Right-align numbers and dates you compare.</li><li><code>selectable</code> adds a checkbox column; pair with TableToolbar for bulk actions. <code>rowActions</code> adds a ⋯ menu column.</li><li>Header on <code>surface-muted</code>; rows divided by <code>border-subtle</code>; hover <code>surface-hover</code>; selected <code>accent-subtle</code>.</li><li><code>footer</code> holds Pagination. <code>density=&quot;compact&quot;</code> for long lists. Give <code>emptyText</code> that says why it's empty.</li><li>Long text wraps (IDs and URLs break anywhere). Per column: <code>truncate: true</code> keeps one line with an ellipsis (set <code>width</code>), <code>nowrap: true</code> for codes and dates. Right-aligned columns never wrap and set their figures in the numeric font (IBM Plex Sans by default, tabular digits); <code>numeric: true</code> does the same for any other column, <code>numeric: false</code> opts out. Row checkboxes are labelled "Select row …" from the first column.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Compare many records across columns; sort, select and act in bulk.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Few fields per record → List. Status workflow → Kanban. One record's details → DescriptionList.</p>
-<h2 id="do">Do</h2>
-<ul><li>Right-align numbers and money; keep IDs <code>nowrap</code>.</li><li>Use <code>selectable</code> with TableToolbar for bulk actions; <code>density=&quot;compact&quot;</code> for long lists.</li><li>Give <code>emptyText</code> that says why it's empty.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't put more than one or two actions in a row; use the ⋯ row action.</li><li>Don't nest tables.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-selection-sorting-and-pagination" class="sub">Selection, sorting and pagination</a><a href="#ex-compact" class="sub">Compact</a><a href="#ex-empty" class="sub">Empty</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">A data table for scanning and comparing records.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/Table/default.html" title="Table: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Table/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Table
+  columns={[
+    { key: &#x27;id&#x27;, label: &#x27;Case&#x27;, nowrap: true },
+    { key: &#x27;title&#x27;, label: &#x27;Title&#x27; },
+    { key: &#x27;amount&#x27;, label: &#x27;Amount&#x27;, align: &#x27;right&#x27; },
+  ]}
+  rows={[
+    { id: &#x27;CS-136&#x27;, title: &#x27;Refund requested for a damaged item&#x27;, amount: &#x27;€24.00&#x27; },
+    { id: &#x27;CS-137&#x27;, title: &#x27;Waiting on manager approval for credit&#x27;, amount: &#x27;€310.00&#x27; },
+    { id: &#x27;CS-138&#x27;, title: &#x27;Replacement shipped and confirmed&#x27;, amount: &#x27;€0.00&#x27; },
+  ]}
+/&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-selection-sorting-and-pagination"><h3 class="title-4">Selection, sorting and pagination</h3><p class="muted">selectable adds row checkboxes, sortable columns sort on click, and footer holds Pagination.</p><figure class="ex-stage"><iframe src="../previews/Table/selection-sorting-and-pagination.html" title="Table: Selection, sorting and pagination" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Table/selection-sorting-and-pagination.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Table
+  selectable
+  rowActions
+  defaultSelected={[&#x27;CS-137&#x27;]}
+  columns={[
+    { key: &#x27;id&#x27;, label: &#x27;Case&#x27;, sortable: true, render: (r) =&gt; &lt;Link href=&quot;#&quot;&gt;{r.id}&lt;/Link&gt; },
+    { key: &#x27;title&#x27;, label: &#x27;Title&#x27; },
+    { key: &#x27;priority&#x27;, label: &#x27;Priority&#x27;, render: (r) =&gt; &lt;Badge tone={r.tone}&gt;{r.priority}&lt;/Badge&gt; },
+    { key: &#x27;updated&#x27;, label: &#x27;Updated&#x27;, align: &#x27;right&#x27;, sortable: true },
+  ]}
+  rows={[
+    { id: &#x27;CS-136&#x27;, title: &#x27;Refund requested for a damaged item&#x27;, priority: &#x27;Low&#x27;, tone: &#x27;neutral&#x27;, updated: &#x27;1 Sep 2026&#x27; },
+    { id: &#x27;CS-137&#x27;, title: &#x27;Waiting on manager approval for credit&#x27;, priority: &#x27;High&#x27;, tone: &#x27;critical&#x27;, updated: &#x27;2 Sep 2026&#x27; },
+    { id: &#x27;CS-138&#x27;, title: &#x27;Replacement shipped and confirmed&#x27;, priority: &#x27;Medium&#x27;, tone: &#x27;warning&#x27;, updated: &#x27;3 Sep 2026&#x27; },
+  ]}
+  footer={&lt;Pagination defaultPage={1} pageCount={13} total={312} pageSize={25} /&gt;}
+/&gt;</code></pre></figure></section>
+<section class="ex" id="ex-compact"><h3 class="title-4">Compact</h3><p class="muted">density="compact" for long lists and side panels.</p><figure class="ex-stage"><iframe src="../previews/Table/compact.html" title="Table: Compact" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Table/compact.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Table
+  density=&quot;compact&quot;
+  columns={[{ key: &#x27;name&#x27;, label: &#x27;Name&#x27; }, { key: &#x27;role&#x27;, label: &#x27;Role&#x27; }]}
+  rows={[{ name: &#x27;Ana Ortiz&#x27;, role: &#x27;Agent&#x27; }, { name: &#x27;Lina Park&#x27;, role: &#x27;Manager&#x27; }, { name: &#x27;Tom Becker&#x27;, role: &#x27;Agent&#x27; }]}
+/&gt;</code></pre></figure></section>
+<section class="ex" id="ex-empty"><h3 class="title-4">Empty</h3><p class="muted">Say why it's empty.</p><figure class="ex-stage"><iframe src="../previews/Table/empty.html" title="Table: Empty" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Table/empty.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Table columns={[{ key: &#x27;id&#x27;, label: &#x27;Case&#x27; }, { key: &#x27;title&#x27;, label: &#x27;Title&#x27; }]} rows={[]} emptyText=&quot;No cases match these filters.&quot; /&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li><code>columns</code>: key, label, optional <code>render</code>, <code>align</code>, <code>width</code>, <code>sortable</code> (+ <code>sortValue</code>). Right-align numbers and dates you compare.</li><li><code>selectable</code> adds a checkbox column; pair with TableToolbar for bulk actions. <code>rowActions</code> adds a ⋯ menu column.</li><li>Header on <code>surface-muted</code>; rows divided by <code>border-subtle</code>; hover <code>surface-hover</code>; selected <code>accent-subtle</code>.</li><li><code>footer</code> holds Pagination. <code>density=&quot;compact&quot;</code> for long lists. Give <code>emptyText</code> that says why it's empty.</li><li>Long text wraps (IDs and URLs break anywhere). Per column: <code>truncate: true</code> keeps one line with an ellipsis (set <code>width</code>), <code>nowrap: true</code> for codes and dates. Right-aligned columns never wrap and set their figures in the numeric font (IBM Plex Sans by default, tabular digits); <code>numeric: true</code> does the same for any other column, <code>numeric: false</code> opts out. Row checkboxes are labelled "Select row …" from the first column.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Compare many records across columns; sort, select and act in bulk.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Few fields per record → List. Status workflow → Kanban. One record's details → DescriptionList.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Right-align numbers and money; keep IDs <code>nowrap</code>.</li><li>Use <code>selectable</code> with TableToolbar for bulk actions; <code>density=&quot;compact&quot;</code> for long lists.</li><li>Give <code>emptyText</code> that says why it's empty.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't put more than one or two actions in a row; use the ⋯ row action.</li><li>Don't nest tables.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>columns</code> <span class="req">required</span></td><td><code>Array&lt;{ key: string; label: string; render?: (row: any) =&gt; React.ReactNode; align?: &#x27;left&#x27; | &#x27;right&#x27; | &#x27;center&#x27;; width?: number | string; sortable?: boolean; truncate?: boolean; nowrap?: boolean; /** Figures in the numeric font with tabular digits; defaults to true for right-aligned columns. */ numeric?: boolean; sortValue?: (row: any) =&gt; any }&gt;; rows: Array&lt;{ id?: string</code></td></tr>
 <tr><td><code>selected</code></td><td><code>boolean</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { Table } = window.Tessera;
-const el = React.createElement(Table, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { Table } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="SideNav.html"><span class="muted">Previous</span>SideNav</a><a class="pn next" href="Badge.html"><span class="muted">Next</span>Badge</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

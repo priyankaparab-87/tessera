@@ -31,17 +31,23 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Data display</p>
 <h1 class="title-1">List</h1>
-<div class="preview"><iframe src="../previews/List.html" title="List live preview" style="height:240px"></iframe><a class="preview-open" href="../previews/List.html">Open preview on its own</a></div>
-<div class="doc"><p>Rows of simple records (people, files, settings). Use Table when users compare columns.</p>
-<ul><li><code>size: &#x27;sm&#x27;</code> for dense lists (4px × 8px padding, 24px avatar). Default rows are 6px × 12px with a 32px avatar.</li><li><code>selectable</code> makes it a listbox: click or ↑ ↓ Home End, Enter/Space selects and calls <code>onSelect(id)</code>. Pass <code>label</code>.</li><li>Titles and descriptions wrap; <code>meta</code> stays on one line.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Simple records with a title, description and one action: people, files, settings.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Comparing values across columns → Table. Status workflow → Kanban.</p>
-<h2 id="do">Do</h2>
-<ul><li>Use <code>selectable</code> with <code>onSelect</code> for master–detail layouts.</li><li>Use <code>size=&quot;sm&quot;</code> in side panels.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't put more than one action per row; use a MenuButton.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-selectable" class="sub">Selectable</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Rows of simple records (people, files, settings). Use Table when users compare columns.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/List/default.html" title="List: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/List/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;List bordered items={[
+  { avatar: &#x27;Dana Whitfield&#x27;, title: &#x27;Dana Whitfield&#x27;, description: &#x27;dana@example.com&#x27;, meta: &#x27;3 cases&#x27; },
+  { avatar: &#x27;Sam Lee&#x27;, title: &#x27;Sam Lee&#x27;, description: &#x27;sam@example.com&#x27;, meta: &#x27;1 case&#x27; },
+  { avatar: &#x27;Priya Raman&#x27;, title: &#x27;Priya Raman&#x27;, description: &#x27;priya@example.com&#x27;, meta: &#x27;—&#x27; },
+]} /&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-selectable"><h3 class="title-4">Selectable</h3><p class="muted">Rows act as options; one can be selected.</p><figure class="ex-stage"><iframe src="../previews/List/selectable.html" title="List: Selectable" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/List/selectable.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;List bordered selectable items={[
+  { icon: &#x27;file&#x27;, title: &#x27;invoice-48213.pdf&#x27;, description: &#x27;182 KB&#x27;, selected: true },
+  { icon: &#x27;file&#x27;, title: &#x27;damage-photo-1.jpg&#x27;, description: &#x27;2.4 MB&#x27; },
+  { icon: &#x27;folder&#x27;, title: &#x27;Shipping labels&#x27;, description: &#x27;4 files&#x27; },
+]} /&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li><code>size: &#x27;sm&#x27;</code> for dense lists (4px × 8px padding, 24px avatar). Default rows are 6px × 12px with a 32px avatar.</li><li><code>selectable</code> makes it a listbox: click or ↑ ↓ Home End, Enter/Space selects and calls <code>onSelect(id)</code>. Pass <code>label</code>.</li><li>Titles and descriptions wrap; <code>meta</code> stays on one line.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Simple records with a title, description and one action: people, files, settings.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Comparing values across columns → Table. Status workflow → Kanban.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Use <code>selectable</code> with <code>onSelect</code> for master–detail layouts.</li><li>Use <code>size=&quot;sm&quot;</code> in side panels.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't put more than one action per row; use a MenuButton.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>items</code> <span class="req">required</span></td><td><code>Array&lt;{ id?: string; title: string; description?: string; meta?: string; icon?: string; avatar?: string; selected?: boolean; action?: React.ReactNode }&gt;</code></td></tr>
 <tr><td><code>bordered</code></td><td><code>boolean</code></td></tr>
@@ -49,8 +55,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>size</code></td><td><code>&#x27;sm&#x27; | &#x27;md&#x27;</code></td></tr>
 <tr><td><code>onSelect</code></td><td><code>(id: string | number) =&gt; void; label?: string; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { List } = window.Tessera;
-const el = React.createElement(List, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { List } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="Comment.html"><span class="muted">Previous</span>Comment</a><a class="pn next" href="Card.html"><span class="muted">Next</span>Card</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

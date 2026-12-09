@@ -31,16 +31,16 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Patterns</p>
 <h1 class="title-1">FilterBar</h1>
-<div class="preview"><iframe src="../previews/FilterBar.html" title="FilterBar live preview" style="height:150px"></iframe><a class="preview-open" href="../previews/FilterBar.html">Open preview on its own</a></div>
-<div class="doc"><p>Search plus the most-used filters in one row above a list; active filters show as removable tags with Clear all. Put rare filters in FilterPanel behind “More filters”.</p>
-<h2 id="when-to-use">When to use</h2>
-<p>2–4 inline filters plus search above a list or table, with applied filters as chips.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>5+ filters or grouped filters → FilterPanel.</p>
-<h2 id="do">Do</h2>
-<ul><li>Show applied filters as removable Tags with “Clear all”.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't hide the search inside “More filters”.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Search plus the most-used filters in one row above a list; active filters show as removable tags with Clear all. Put rare filters in FilterPanel behind “More filters”.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/FilterBar/default.html" title="FilterBar: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/FilterBar/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;FilterBar searchPlaceholder=&quot;Search cases by number or customer&quot; moreFilters filters={[
+  { id: &#x27;t&#x27;, label: &#x27;Type&#x27;, options: [&#x27;Refund&#x27;, &#x27;Credit&#x27;, &#x27;Replacement&#x27;] },
+  { id: &#x27;p&#x27;, label: &#x27;Priority&#x27;, options: [&#x27;Low&#x27;, &#x27;Medium&#x27;, &#x27;High&#x27;] },
+  { id: &#x27;a&#x27;, label: &#x27;Assignee&#x27;, options: [&#x27;Ana Ortiz&#x27;, &#x27;Lina Park&#x27;] },
+]} chips={[&#x27;Priority: High&#x27;, &#x27;Assignee: Lina Park&#x27;]} /&gt;</code></pre></figure>
+<h2 id="guidelines">Guidelines</h2>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>2–4 inline filters plus search above a list or table, with applied filters as chips.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>5+ filters or grouped filters → FilterPanel.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Show applied filters as removable Tags with “Clear all”.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't hide the search inside “More filters”.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>searchPlaceholder</code></td><td><code>string</code></td></tr>
 <tr><td><code>filters</code></td><td><code>Array&lt;{ id: string; label: string; options: string[] }&gt;</code></td></tr>
@@ -48,8 +48,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>moreFilters</code></td><td><code>boolean</code></td></tr>
 <tr><td><code>onClear</code></td><td><code>() =&gt; void; end?: React.ReactNode; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { FilterBar } = window.Tessera;
-const el = React.createElement(FilterBar, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { FilterBar } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="TableToolbar.html"><span class="muted">Previous</span>TableToolbar</a><a class="pn next" href="FilterPanel.html"><span class="muted">Next</span>FilterPanel</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

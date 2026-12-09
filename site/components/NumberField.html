@@ -31,25 +31,26 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">NumberField</h1>
-<div class="preview"><iframe src="../previews/NumberField.html" title="NumberField live preview" style="height:110px"></iframe><a class="preview-open" href="../previews/NumberField.html">Open preview on its own</a></div>
-<div class="doc"><p>Numeric input with stepper buttons. Values are tabular figures.</p>
-<ul><li>Set <code>min</code>, <code>max</code> and <code>step</code>; the buttons disable at the limits.</li><li>Put units in <code>prefix</code>/<code>suffix</code>, never inside the label.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Whole or decimal numbers that people adjust in small steps: quantity, percentage, days.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>IDs, phone numbers, card numbers → TextField (they're not quantities). A rough value in a range → Slider.</p>
-<h2 id="do">Do</h2>
-<ul><li>Set <code>min</code>, <code>max</code> and <code>step</code>.</li><li>Put units in <code>prefix</code>/<code>suffix</code> (EUR, %, days), not in the label.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't use it for values that are never incremented (postal codes, IDs).</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-prefix-and-suffix" class="sub">Prefix and suffix</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Numeric input with stepper buttons. Values are tabular figures.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/NumberField/default.html" title="NumberField: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/NumberField/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;NumberField label=&quot;Quantity&quot; defaultValue={250} min={0} step={50} /&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-prefix-and-suffix"><h3 class="title-4">Prefix and suffix</h3><p class="muted">Units go in prefix or suffix, not in the label.</p><figure class="ex-stage"><iframe src="../previews/NumberField/prefix-and-suffix.html" title="NumberField: Prefix and suffix" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/NumberField/prefix-and-suffix.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;&gt;
+  &lt;NumberField label=&quot;Unit price&quot; defaultValue={4.5} prefix=&quot;€&quot; step={0.5} /&gt;
+  &lt;NumberField label=&quot;Credit&quot; defaultValue={15} suffix=&quot;%&quot; min={0} max={100} /&gt;
+&lt;/&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Set <code>min</code>, <code>max</code> and <code>step</code>; the buttons disable at the limits.</li><li>Put units in <code>prefix</code>/<code>suffix</code>, never inside the label.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Whole or decimal numbers that people adjust in small steps: quantity, percentage, days.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>IDs, phone numbers, card numbers → TextField (they're not quantities). A rough value in a range → Slider.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Set <code>min</code>, <code>max</code> and <code>step</code>.</li><li>Put units in <code>prefix</code>/<code>suffix</code> (EUR, %, days), not in the label.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't use it for values that are never incremented (postal codes, IDs).</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>label</code></td><td><code>string</code></td></tr>
 <tr><td><code>value</code></td><td><code>number</code></td></tr>
 <tr><td><code>defaultValue</code></td><td><code>number</code></td></tr>
 <tr><td><code>onChange</code></td><td><code>(n: number) =&gt; void; min?: number; max?: number; step?: number; prefix?: string; suffix?: string; size?: &#x27;sm&#x27; | &#x27;md&#x27;; description?: string; error?: string; disabled?: boolean; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { NumberField } = window.Tessera;
-const el = React.createElement(NumberField, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { NumberField } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="TextArea.html"><span class="muted">Previous</span>TextArea</a><a class="pn next" href="PasswordField.html"><span class="muted">Next</span>PasswordField</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

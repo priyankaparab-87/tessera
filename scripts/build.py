@@ -6,7 +6,7 @@ Writes dist/tokens.css (generated from tokens.json) and the static site in site/
 Run from the repo root:  python3 scripts/build.py
 No dependencies beyond the Python 3 standard library.
 """
-import html, json, os, re, shutil
+import html, json, os, re, shutil, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, 'dist')
@@ -385,6 +385,84 @@ def preview_doc(c, prefix='../'):
            body=strip_doc(c['preview']))
 
 
+def load_examples():
+    """docs/components/<Comp>/examples.jsx, compiled by scripts/examples.mjs (needs Node and esbuild)."""
+    try:
+        out = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'examples.mjs')], capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError) as e:
+        raise SystemExit('Could not compile examples (run npm install first): %s' % getattr(e, 'stderr', e))
+    return json.loads(out.stdout)
+
+
+def example_doc(c, ex, names, prefix='../../'):
+    """One live example on its own page: the stage the docs page shows in an auto-sized frame."""
+    scope = 'var T = window.Tessera, %s;' % ', '.join('%s = T.%s' % (n, n) for n in names)
+    style = ('html,body{margin:0;background:var(--surface);color:var(--text);font:var(--text-ui);font-family:var(--font-sans)}'
+             '.ex-root{box-sizing:border-box;padding:32px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}'
+             '.ex-root.is-start{justify-content:flex-start}'
+             '.ex-root.is-tall{align-content:flex-start;align-items:flex-start}'
+             '.ex-root.is-stretch,.ex-root.is-width{display:block}.ex-root.is-stretch>*+*,.ex-root.is-width>*+*{margin-top:12px}'
+             '.ex-root.is-width>*{max-width:var(--ex-w);margin-left:auto;margin-right:auto}')
+    root_cls = {'stretch': ' is-stretch', 'start': ' is-start'}.get(ex['align'], '')
+    css = []
+    if ex.get('width'):
+        root_cls += ' is-width'
+        css.append('--ex-w:%dpx' % ex['width'])
+    if ex.get('height'):
+        root_cls += ' is-tall'
+        css.append('min-height:%dpx' % ex['height'])
+    min_h = ' style="%s"' % ';'.join(css) if css else ''
+    return """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{name}: {title} · Tessera</title>
+{boot}
+<link rel="stylesheet" href="{p}tessera/tokens.css">
+<link rel="stylesheet" href="{p}tessera/bundle.css">
+<style>{style}</style>
+<script src="{react}"></script>
+<script src="{react_dom}"></script>
+<script src="{p}tessera/bundle.js"></script>
+</head>
+<body>
+<div id="root" class="ex-root{cls}"{minh}></div>
+<script>
+{scope}
+{js}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(__Example));
+</script>
+</body>
+</html>
+""".format(name=esc(c['name']), title=esc(ex['title']), boot=THEME_BOOT, p=prefix, style=style, react=REACT,
+           react_dom=REACT_DOM, cls=root_cls, minh=min_h, scope=scope, js=ex['js'])
+
+
+def stage(c, ex, prefix, hero=False):
+    """An example as the docs page shows it: the live frame, then a bar to show or copy its code."""
+    src = '%spreviews/%s/%s.html' % (prefix, c['name'], ex['id'])
+    h = ex.get('height') or 96
+    return ('<figure class="ex-stage%s"><iframe src="%s" title="%s: %s" data-autoheight loading="%s" style="height:%dpx"></iframe>'
+            '<figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button>'
+            '<button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="%s">Open</a></figcaption>'
+            '<pre class="code ex-code" hidden><code>%s</code></pre></figure>'
+            % (' is-hero' if hero else '', src, esc(c['name']), esc(ex['title']), 'eager' if hero else 'lazy', h + 64, src, esc(ex['code'])))
+
+
+def guidance(readme):
+    """Split a component README: the lede, usage notes, and its When to use / Use something else / Do / Don't sections."""
+    head, secs = split_sections(readme)
+    paras = head.strip().split('\n\n')
+    lede, notes = paras[0], '\n\n'.join(paras[1:])
+    m = re.search(r'^\s*(?:[-*]|\d+\.)\s', lede, re.M)
+    if m and m.start() > 0:  # a list straight under the first sentence belongs to the notes
+        lede, notes = lede[:m.start()].rstrip(), (lede[m.start():] + ('\n\n' + notes if notes else '')).strip()
+    sec = {name: body.split('\n', 1)[1] if '\n' in body else '' for name, body in secs}
+    return lede, notes, sec
+
+
 def strip_doc(s):
     """Keep a preview's own <style> and <body> contents; drop its doctype/head shell."""
     styles = ''.join(re.findall(r'<style[^>]*>.*?</style>', s, re.S))
@@ -394,7 +472,7 @@ def strip_doc(s):
 
 
 def frame(c, prefix):
-    return ('<div class="preview"><iframe src="%spreviews/%s.html" title="%s live preview" '
+    return ('<div class="preview"><iframe data-autoheight src="%spreviews/%s.html" title="%s live preview" '
             'style="height:%dpx"></iframe><a class="preview-open" href="%spreviews/%s.html">Open preview on its own</a></div>'
             % (prefix, c['name'], esc(c['name']), c['height'], prefix, c['name']))
 
@@ -489,12 +567,37 @@ def changelog_page(src):
     return '\n'.join(out + tl)
 
 
-def component_page(c, props, nav_pos):
+def component_page(c, props, nav_pos, examples=None):
     prev_n, next_n = nav_pos
     body = ['<p class="eyebrow">%s</p>' % esc(c['group']),
             '<h1 class="title-1">%s</h1>' % esc(c['name'])]
-    body.append(frame(c, '../'))
-    body.append('<div class="doc">%s</div>' % md(c['readme'], shift=0))
+    if not examples:
+        body.append(frame(c, '../'))
+        body.append('<div class="doc">%s</div>' % md(c['readme'], shift=0))
+    else:
+        lede, notes, sec = guidance(c['readme'])
+        toc = [('examples', 'Examples')] if len(examples) > 1 else []
+        body.append('<p class="lede">%s</p>' % inline(lede))
+        body.append(stage(c, examples[0], '../', hero=True))
+        if len(examples) > 1:
+            body.append('<h2 id="examples">Examples</h2>')
+            for ex in examples[1:]:
+                body.append('<section class="ex" id="ex-%s"><h3 class="title-4">%s</h3>%s%s</section>' % (
+                    ex['id'], esc(ex['title']), '<p class="muted">%s</p>' % inline(ex['desc']) if ex['desc'] else '', stage(c, ex, '../')))
+        body.append('<h2 id="guidelines">Guidelines</h2>')
+        toc.append(('guidelines', 'Guidelines'))
+        if notes.strip():
+            body.append('<div class="doc">%s</div>' % md(notes, shift=0))
+        use, instead = sec.get('When to use', '').strip(), sec.get('Use something else', '').strip()
+        if use or instead:
+            body.append('<div class="use-grid">%s%s</div>' % (
+                '<div class="use-card"><h3 class="title-4">When to use</h3>%s</div>' % md(use) if use else '',
+                '<div class="use-card"><h3 class="title-4">Use something else</h3>%s</div>' % md(instead) if instead else ''))
+        do, dont = sec.get('Do', '').strip(), sec.get("Don't", '').strip()
+        if do or dont:
+            body.append('<div class="dd-grid">%s%s</div>' % (
+                '<div class="dd is-do"><h3 class="title-4">Do</h3>%s</div>' % md(do) if do else '',
+                '<div class="dd is-dont"><h3 class="title-4">Don\'t</h3>%s</div>' % md(dont) if dont else ''))
     rows = props.get(c['name'])
     if rows:
         body.append('<h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>')
@@ -502,8 +605,14 @@ def component_page(c, props, nav_pos):
             body.append('<tr><td><code>%s</code>%s</td><td><code>%s</code></td></tr>' % (n, ' <span class="req">required</span>' if req else '', esc(typ)))
         body.append('</tbody></table></div>')
     if not c['page']:
-        body.append('<h2 id="use">Use</h2><pre class="code"><code>%s</code></pre>' %
-                    esc("const { %s } = window.Tessera;\nconst el = React.createElement(%s, { /* props */ });" % (c['name'], c['name'])))
+        body.append('<h2 id="use">Import</h2><pre class="code"><code>%s</code></pre>' %
+                    esc("import 'tessera-design-system/styles.css';\nimport { %s } from 'tessera-design-system';" % c['name']))
+    if examples:
+        links = [('examples', 'Examples')] if len(examples) > 1 else []
+        links += [('ex-' + e['id'], e['title']) for e in examples[1:]]
+        links += [('guidelines', 'Guidelines')] + ([('props', 'Props')] if rows else []) + ([('use', 'Import')] if not c['page'] else [])
+        body.insert(2, '<nav class="toc onpage" aria-label="On this page">%s</nav>' % ''.join(
+            '<a href="#%s"%s>%s</a>' % (a, ' class="sub"' if a.startswith('ex-') else '', esc(l)) for a, l in links))
     pn = []
     if prev_n:
         pn.append('<a class="pn prev" href="%s.html"><span class="muted">Previous</span>%s</a>' % (prev_n, prev_n))
@@ -611,11 +720,18 @@ def main():
             ci.append('<h2 id="look-alikes">Choosing between look-alikes</h2><div class="doc">%s</div>' % md(m.group(1)))
     write('components/index.html', page('Components · Tessera', '\n'.join(ci), '../', 'components', nav, 'Every Tessera component.'))
 
+    examples = load_examples()
+    hdr = json.loads(re.match(r'/\* @ds-bundle: (\{.*?\}) \*/', open(os.path.join(DIST, 'bundle.js')).read()).group(1))
+    names = [x['name'] for x in hdr['components']]
     for k, n in enumerate(flat):
         c = comps[n]
         nb = (flat[k - 1] if k else None, flat[k + 1] if k + 1 < len(flat) else None)
-        write('components/%s.html' % n, page('%s · Tessera' % n, component_page(c, props, nb), '../', n, nav, c['summary']))
+        exs = examples.get(n)
+        write('components/%s.html' % n, page('%s · Tessera' % n, component_page(c, props, nb, exs), '../', n, nav, c['summary']))
         write('previews/%s.html' % n, preview_doc(c))
+        for ex in exs or []:
+            os.makedirs(os.path.join(SITE, 'previews', n), exist_ok=True)
+            write('previews/%s/%s.html' % (n, ex['id']), example_doc(c, ex, names))
     print('Built %d component pages into %s' % (len(flat), SITE))
 
 

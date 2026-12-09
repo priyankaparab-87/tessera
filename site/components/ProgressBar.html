@@ -31,16 +31,15 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Feedback</p>
 <h1 class="title-1">ProgressBar</h1>
-<div class="preview"><iframe src="../previews/ProgressBar.html" title="ProgressBar live preview" style="height:200px"></iframe><a class="preview-open" href="../previews/ProgressBar.html">Open preview on its own</a></div>
-<div class="doc"><p>Shows progress of a task or how full something is. Use <code>indeterminate</code> when duration is unknown; tones only when the value itself is a warning.</p>
-<h2 id="when-to-use">When to use</h2>
-<p>Show progress of a task with a known end: upload, import, setup completion.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Unknown duration and short → Spinner. Loading page content → Skeleton.</p>
-<h2 id="do">Do</h2>
-<ul><li>Label what is progressing; show the percentage.</li><li>Use <code>indeterminate</code> only while the size is unknown.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't use it as a static meter of a quantity; use Stat.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-warning" class="sub">Warning</a><a href="#ex-indeterminate" class="sub">Indeterminate</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Shows progress of a task or how full something is. Use <code>indeterminate</code> when duration is unknown; tones only when the value itself is a warning.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/ProgressBar/default.html" title="ProgressBar: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/ProgressBar/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;ProgressBar label=&quot;Import customers&quot; value={64} description=&quot;1,280 of 2,000 rows&quot; /&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-warning"><h3 class="title-4">Warning</h3><figure class="ex-stage"><iframe src="../previews/ProgressBar/warning.html" title="ProgressBar: Warning" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/ProgressBar/warning.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;ProgressBar label=&quot;Storage&quot; value={92} tone=&quot;warning&quot; /&gt;</code></pre></figure></section>
+<section class="ex" id="ex-indeterminate"><h3 class="title-4">Indeterminate</h3><p class="muted">When the total isn't known.</p><figure class="ex-stage"><iframe src="../previews/ProgressBar/indeterminate.html" title="ProgressBar: Indeterminate" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/ProgressBar/indeterminate.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;ProgressBar label=&quot;Generating report&quot; indeterminate /&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Show progress of a task with a known end: upload, import, setup completion.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Unknown duration and short → Spinner. Loading page content → Skeleton.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Label what is progressing; show the percentage.</li><li>Use <code>indeterminate</code> only while the size is unknown.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't use it as a static meter of a quantity; use Stat.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>value</code></td><td><code>number</code></td></tr>
 <tr><td><code>max</code></td><td><code>number</code></td></tr>
@@ -50,8 +49,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>size</code></td><td><code>&#x27;sm&#x27; | &#x27;md&#x27;</code></td></tr>
 <tr><td><code>indeterminate</code></td><td><code>boolean</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { ProgressBar } = window.Tessera;
-const el = React.createElement(ProgressBar, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { ProgressBar } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="Banner.html"><span class="muted">Previous</span>Banner</a><a class="pn next" href="Spinner.html"><span class="muted">Next</span>Spinner</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

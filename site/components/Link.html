@@ -31,17 +31,18 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Actions</p>
 <h1 class="title-1">Link</h1>
-<div class="preview"><iframe src="../previews/Link.html" title="Link live preview" style="height:64px"></iframe><a class="preview-open" href="../previews/Link.html">Open preview on its own</a></div>
-<div class="doc"><p>Navigates somewhere. Always underlined so it is never told apart by colour alone.</p>
-<ul><li><code>text-accent</code> by default; <code>subtle</code> for low-emphasis links in dense metadata.</li><li><code>external</code> opens a new tab and adds an external-link icon.</li><li>Use a Button, not a Link, for actions that change data.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Navigate to another page or record, or open an external resource.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Performing an action → Button (or Button <code>variant=&quot;tertiary&quot;</code>).</p>
-<h2 id="do">Do</h2>
-<ul><li>Make the link text describe the destination: “View invoice INV-2207”.</li><li>Use <code>external</code> for links that leave the app; the icon tells people a new tab opens.</li><li>Use <code>subtle</code> inside dense tables only when many links sit together.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't write “click here” or “learn more” without context.</li><li>Don't style a link as a button or a button as a link.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-subtle-and-external" class="sub">Subtle and external</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Navigates somewhere. Always underlined so it is never told apart by colour alone.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/Link/default.html" title="Link: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Link/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Link href=&quot;#&quot;&gt;Dana Whitfield&lt;/Link&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-subtle-and-external"><h3 class="title-4">Subtle and external</h3><p class="muted">subtle for secondary links in dense rows; external adds an icon and opens a new tab.</p><figure class="ex-stage"><iframe src="../previews/Link/subtle-and-external.html" title="Link: Subtle and external" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Link/subtle-and-external.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;&gt;
+  &lt;Link href=&quot;#&quot; subtle&gt;View history&lt;/Link&gt;
+  &lt;Link href=&quot;#&quot; external&gt;Carrier tracking&lt;/Link&gt;
+&lt;/&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li><code>text-accent</code> by default; <code>subtle</code> for low-emphasis links in dense metadata.</li><li><code>external</code> opens a new tab and adds an external-link icon.</li><li>Use a Button, not a Link, for actions that change data.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Navigate to another page or record, or open an external resource.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Performing an action → Button (or Button <code>variant=&quot;tertiary&quot;</code>).</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Make the link text describe the destination: “View invoice INV-2207”.</li><li>Use <code>external</code> for links that leave the app; the icon tells people a new tab opens.</li><li>Use <code>subtle</code> inside dense tables only when many links sit together.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't write “click here” or “learn more” without context.</li><li>Don't style a link as a button or a button as a link.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>href</code></td><td><code>string</code></td></tr>
 <tr><td><code>external</code></td><td><code>boolean</code></td></tr>
@@ -49,8 +50,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>current</code></td><td><code>boolean</code></td></tr>
 <tr><td><code>onClick</code></td><td><code>(e: any) =&gt; void; children: React.ReactNode; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { Link } = window.Tessera;
-const el = React.createElement(Link, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { Link } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="SegmentedControl.html"><span class="muted">Previous</span>SegmentedControl</a><a class="pn next" href="CopyButton.html"><span class="muted">Next</span>CopyButton</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

@@ -31,23 +31,23 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Patterns</p>
 <h1 class="title-1">TableToolbar</h1>
-<div class="preview"><iframe src="../previews/TableToolbar.html" title="TableToolbar live preview" style="height:90px"></iframe><a class="preview-open" href="../previews/TableToolbar.html">Open preview on its own</a></div>
-<div class="doc"><p>Replaces the table's toolbar when rows are selected: count, Clear, and bulk actions.</p>
-<h2 id="when-to-use">When to use</h2>
-<p>The bar above a Table: search, filters, column options, export; bulk actions when rows are selected.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>General page actions → PageHeader.</p>
-<h2 id="do">Do</h2>
-<ul><li>Show <code>selectedCount</code> and bulk actions only while rows are selected.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't put row-specific actions here.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Replaces the table's toolbar when rows are selected: count, Clear, and bulk actions.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/TableToolbar/with-a-selection.html" title="TableToolbar: With a selection" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/TableToolbar/with-a-selection.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;TableToolbar selectedCount={3} bulkActions={[
+  &lt;Button key=&quot;1&quot; size=&quot;sm&quot;&gt;Assign&lt;/Button&gt;,
+  &lt;Button key=&quot;2&quot; size=&quot;sm&quot;&gt;Change status&lt;/Button&gt;,
+  &lt;Button key=&quot;3&quot; size=&quot;sm&quot; tone=&quot;critical&quot;&gt;Delete&lt;/Button&gt;,
+]} /&gt;</code></pre></figure>
+<h2 id="guidelines">Guidelines</h2>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>The bar above a Table: search, filters, column options, export; bulk actions when rows are selected.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>General page actions → PageHeader.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Show <code>selectedCount</code> and bulk actions only while rows are selected.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't put row-specific actions here.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>selectedCount</code></td><td><code>number</code></td></tr>
 <tr><td><code>bulkActions</code></td><td><code>React.ReactNode</code></td></tr>
 <tr><td><code>onClearSelection</code></td><td><code>() =&gt; void; start?: React.ReactNode; end?: React.ReactNode; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { TableToolbar } = window.Tessera;
-const el = React.createElement(TableToolbar, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { TableToolbar } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="Toolbar.html"><span class="muted">Previous</span>Toolbar</a><a class="pn next" href="FilterBar.html"><span class="muted">Next</span>FilterBar</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

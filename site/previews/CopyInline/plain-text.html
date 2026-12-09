@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CopyInline: Plain text · Tessera</title>
+<script>(function(){var r=document.documentElement;try{var m=localStorage.getItem('tessera-docs:mode');var t=JSON.parse(localStorage.getItem('tessera:theme')||'null')||{};
+r.setAttribute('data-theme',m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+r.setAttribute('data-accent',t.accent||'indigo');r.setAttribute('data-font',t.font||'geist');}catch(e){r.setAttribute('data-theme','light');}
+window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;if(!d||e.origin!==location.origin)return;['theme','accent','font'].forEach(function(k){if(d[k])r.setAttribute('data-'+k,d[k]);});});})();</script>
+<link rel="stylesheet" href="../../tessera/tokens.css">
+<link rel="stylesheet" href="../../tessera/bundle.css">
+<style>html,body{margin:0;background:var(--surface);color:var(--text);font:var(--text-ui);font-family:var(--font-sans)}.ex-root{box-sizing:border-box;padding:32px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}.ex-root.is-start{justify-content:flex-start}.ex-root.is-tall{align-content:flex-start;align-items:flex-start}.ex-root.is-stretch,.ex-root.is-width{display:block}.ex-root.is-stretch>*+*,.ex-root.is-width>*+*{margin-top:12px}.ex-root.is-width>*{max-width:var(--ex-w);margin-left:auto;margin-right:auto}</style>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../../tessera/bundle.js"></script>
+</head>
+<body>
+<div id="root" class="ex-root"></div>
+<script>
+var T = window.Tessera, Icon = T.Icon, Button = T.Button, IconButton = T.IconButton, ButtonGroup = T.ButtonGroup, SplitButton = T.SplitButton, ToggleButton = T.ToggleButton, SegmentedControl = T.SegmentedControl, Link = T.Link, CopyButton = T.CopyButton, TextField = T.TextField, TextArea = T.TextArea, NumberField = T.NumberField, PasswordField = T.PasswordField, SearchField = T.SearchField, Select = T.Select, Combobox = T.Combobox, MultiSelect = T.MultiSelect, Checkbox = T.Checkbox, CheckboxGroup = T.CheckboxGroup, Radio = T.Radio, RadioGroup = T.RadioGroup, Switch = T.Switch, Slider = T.Slider, RangeSlider = T.RangeSlider, Calendar = T.Calendar, DatePicker = T.DatePicker, DateRangePicker = T.DateRangePicker, TimePicker = T.TimePicker, FileUpload = T.FileUpload, InlineEdit = T.InlineEdit, Fieldset = T.Fieldset, Menu = T.Menu, MenuButton = T.MenuButton, Popover = T.Popover, Tooltip = T.Tooltip, Dialog = T.Dialog, ConfirmDialog = T.ConfirmDialog, Drawer = T.Drawer, Toast = T.Toast, CommandPalette = T.CommandPalette, Alert = T.Alert, Banner = T.Banner, ProgressBar = T.ProgressBar, Spinner = T.Spinner, Skeleton = T.Skeleton, EmptyState = T.EmptyState, AppHeader = T.AppHeader, SideNav = T.SideNav, TopNav = T.TopNav, Tabs = T.Tabs, Breadcrumbs = T.Breadcrumbs, Pagination = T.Pagination, Stepper = T.Stepper, Accordion = T.Accordion, TreeView = T.TreeView, Badge = T.Badge, Tag = T.Tag, TagGroup = T.TagGroup, Avatar = T.Avatar, AvatarGroup = T.AvatarGroup, Kbd = T.Kbd, CodeInline = T.CodeInline, CodeBlock = T.CodeBlock, CopyInline = T.CopyInline, DescriptionList = T.DescriptionList, Stat = T.Stat, Timeline = T.Timeline, Comment = T.Comment, List = T.List, Card = T.Card, Divider = T.Divider, Table = T.Table, PageHeader = T.PageHeader, Toolbar = T.Toolbar, TableToolbar = T.TableToolbar, FilterBar = T.FilterBar, FilterPanel = T.FilterPanel, KanbanColumn = T.KanbanColumn, KanbanCard = T.KanbanCard;
+var __Example = function() {
+  return /* @__PURE__ */ React.createElement(CopyInline, { value: "dana@example.com", mono: false, label: "Copy email" });
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(__Example));
+</script>
+</body>
+</html>

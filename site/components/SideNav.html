@@ -31,25 +31,23 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">App chrome</p>
 <h1 class="title-1">SideNav</h1>
-<div class="preview"><iframe src="../previews/SideNav.html" title="SideNav live preview" style="height:260px"></iframe><a class="preview-open" href="../previews/SideNav.html">Open preview on its own</a></div>
-<div class="doc"><p>App-level navigation down the left edge, under the AppHeader. 240px open, 56px collapsed to an icon rail.</p>
-<ul><li>Every item has an icon and a label; collapsed items show the label as a tooltip.</li><li>The current section uses <code>accent-subtle</code> with <code>text-accent</code>. Keep it to the app's top-level sections.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Main app navigation with icons; collapses to a rail.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Few sections → TopNav. In-page → Tabs.</p>
-<h2 id="do">Do</h2>
-<ul><li>Give every item an icon and a short label.</li><li>Use <code>count</code> only for items that need attention.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't put actions (Create…) in the nav.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-collapsed" class="sub">Collapsed</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">App-level navigation down the left edge, under the AppHeader. 240px open, 56px collapsed to an icon rail.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/SideNav/default.html" title="SideNav: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/SideNav/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;SideNav items={[{ id: &#x27;home&#x27;, label: &#x27;Dashboard&#x27;, icon: &#x27;home&#x27; }, { id: &#x27;customers&#x27;, label: &#x27;Customers&#x27;, icon: &#x27;id-card&#x27;, count: 12 }, { id: &#x27;reports&#x27;, label: &#x27;Reports&#x27;, icon: &#x27;grid&#x27; }, { id: &#x27;settings&#x27;, label: &#x27;Settings&#x27;, icon: &#x27;sliders&#x27; }]} /&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-collapsed"><h3 class="title-4">Collapsed</h3><p class="muted">Icons only, with the labels in tooltips.</p><figure class="ex-stage"><iframe src="../previews/SideNav/collapsed.html" title="SideNav: Collapsed" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/SideNav/collapsed.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;SideNav collapsed label=&quot;Main (collapsed)&quot; items={[{ id: &#x27;home&#x27;, label: &#x27;Dashboard&#x27;, icon: &#x27;home&#x27; }, { id: &#x27;customers&#x27;, label: &#x27;Customers&#x27;, icon: &#x27;id-card&#x27; }, { id: &#x27;reports&#x27;, label: &#x27;Reports&#x27;, icon: &#x27;grid&#x27; }]} /&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Every item has an icon and a label; collapsed items show the label as a tooltip.</li><li>The current section uses <code>accent-subtle</code> with <code>text-accent</code>. Keep it to the app's top-level sections.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Main app navigation with icons; collapses to a rail.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Few sections → TopNav. In-page → Tabs.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Give every item an icon and a short label.</li><li>Use <code>count</code> only for items that need attention.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't put actions (Create…) in the nav.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>items</code> <span class="req">required</span></td><td><code>Array&lt;{ id: string; label: string; icon: string; href?: string; count?: number }&gt;</code></td></tr>
 <tr><td><code>value</code></td><td><code>string</code></td></tr>
 <tr><td><code>defaultValue</code></td><td><code>string</code></td></tr>
 <tr><td><code>onChange</code></td><td><code>(id: string) =&gt; void; collapsed?: boolean; label?: string; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { SideNav } = window.Tessera;
-const el = React.createElement(SideNav, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { SideNav } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="AppHeader.html"><span class="muted">Previous</span>AppHeader</a><a class="pn next" href="Table.html"><span class="muted">Next</span>Table</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

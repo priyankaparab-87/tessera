@@ -11,6 +11,10 @@ What changed in Tessera each week, newest first, summarised per component or acr
 - Tessera is now an npm package, `tessera-design-system`. Install it with `npm install tessera-design-system`, import `tessera-design-system/styles.css` once and import components by name, with TypeScript types included. No more copying files or putting React on `window`.
 - For pages without a build step, the same files load from the jsDelivr CDN.
 
+### Docs site
+- Component pages are redesigned. Each page opens with a live example, then shows every variant and state as its own labelled example with a short note. Each example has **Show code**, **Copy** and **Open**, and its frame fits its content, so there's no scrolling inside the previews.
+- Guidance is laid out as When to use / Use something else and Do / Don't cards, followed by the props and the import line.
+
 ## Week of 23 Nov 2026
 
 ### DateRangePicker

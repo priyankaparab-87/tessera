@@ -31,24 +31,25 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">Switch</h1>
-<div class="preview"><iframe src="../previews/Switch.html" title="Switch live preview" style="height:90px"></iframe><a class="preview-open" href="../previews/Switch.html">Open preview on its own</a></div>
-<div class="doc"><p>An immediate on/off setting that takes effect without a Save button.</p>
-<ul><li>Label names the setting, not the state (“Email updates”, not “Turn on email”).</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Turn a setting on or off with immediate effect.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Saved with a form → Checkbox. View toggle in a toolbar → ToggleButton.</p>
-<h2 id="do">Do</h2>
-<ul><li>Label the setting, not the state (“Email notifications”).</li><li>Apply the change right away and confirm it if it matters.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't require a Save button after a Switch.</li><li>Don't use on/off text inside the label.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-states" class="sub">States</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">An immediate on/off setting that takes effect without a Save button.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/Switch/default.html" title="Switch: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Switch/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Switch defaultChecked&gt;Email updates&lt;/Switch&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-states"><h3 class="title-4">States</h3><figure class="ex-stage"><iframe src="../previews/Switch/states.html" title="Switch: States" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Switch/states.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;&gt;
+  &lt;Switch&gt;Show closed cases&lt;/Switch&gt;
+  &lt;Switch disabled&gt;Auto-assign&lt;/Switch&gt;
+&lt;/&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Label names the setting, not the state (“Email updates”, not “Turn on email”).</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Turn a setting on or off with immediate effect.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Saved with a form → Checkbox. View toggle in a toolbar → ToggleButton.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Label the setting, not the state (“Email notifications”).</li><li>Apply the change right away and confirm it if it matters.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't require a Save button after a Switch.</li><li>Don't use on/off text inside the label.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>checked</code></td><td><code>boolean</code></td></tr>
 <tr><td><code>defaultChecked</code></td><td><code>boolean</code></td></tr>
 <tr><td><code>onChange</code></td><td><code>(e: any) =&gt; void; disabled?: boolean; children?: React.ReactNode; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { Switch } = window.Tessera;
-const el = React.createElement(Switch, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { Switch } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="RadioGroup.html"><span class="muted">Previous</span>RadioGroup</a><a class="pn next" href="Slider.html"><span class="muted">Next</span>Slider</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

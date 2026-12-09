@@ -31,17 +31,32 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Overlays</p>
 <h1 class="title-1">Dialog</h1>
-<div class="preview"><iframe src="../previews/Dialog.html" title="Dialog live preview" style="height:420px"></iframe><a class="preview-open" href="../previews/Dialog.html">Open preview on its own</a></div>
-<div class="doc"><p>Modal window for a focused task that blocks the page. Sizes: <code>sm</code> 400, <code>md</code> 560, <code>lg</code> 800.</p>
-<ul><li>Title is the task (“Edit case details”); primary action bottom-right, named for the result.</li><li>Esc and the close button cancel. Don't stack dialogs.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>A focused task or decision that blocks the page until done: edit details, create a record.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Keep the list in view while working → Drawer. Simple yes/no → ConfirmDialog. Small anchored task → Popover.</p>
-<h2 id="do">Do</h2>
-<ul><li>Title states the task (“Edit case details”).</li><li>Footer: Cancel then the primary action named after the result.</li><li>Pick <code>size</code> by content: sm for short forms, lg for tables.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't open a dialog from a dialog.</li><li>Don't use dialogs for messages that could be inline Alerts.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-open-from-a-button" class="sub">Open from a button</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Modal window for a focused task that blocks the page. Sizes: <code>sm</code> 400, <code>md</code> 560, <code>lg</code> 800.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/Dialog/default.html" title="Dialog: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Dialog/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Dialog inline title=&quot;Edit case details&quot; subtitle=&quot;CS-137 · Waiting on manager approval&quot; onClose={() =&gt; {}}
+  footer={[&lt;Button key=&quot;c&quot;&gt;Cancel&lt;/Button&gt;, &lt;Button key=&quot;s&quot; variant=&quot;primary&quot;&gt;Save changes&lt;/Button&gt;]}&gt;
+  &lt;TextField label=&quot;Title&quot; defaultValue=&quot;Waiting on manager approval for credit&quot; /&gt;
+  &lt;Select label=&quot;Priority&quot; defaultValue=&quot;High&quot; options={[&#x27;Low&#x27;, &#x27;Medium&#x27;, &#x27;High&#x27;]} /&gt;
+&lt;/Dialog&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-open-from-a-button"><h3 class="title-4">Open from a button</h3><p class="muted">In an app, keep open state and pass onClose. Esc and the close button cancel.</p><figure class="ex-stage"><iframe src="../previews/Dialog/open-from-a-button.html" title="Dialog: Open from a button" data-autoheight loading="lazy" style="height:424px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Dialog/open-from-a-button.html">Open</a></figcaption><pre class="code ex-code" hidden><code>function Example() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    &lt;&gt;
+      &lt;Button variant=&quot;primary&quot; onClick={() =&gt; setOpen(true)}&gt;Edit case&lt;/Button&gt;
+      {open &amp;&amp; (
+        &lt;Dialog title=&quot;Edit case details&quot; onClose={() =&gt; setOpen(false)}
+          footer={[&lt;Button key=&quot;c&quot; onClick={() =&gt; setOpen(false)}&gt;Cancel&lt;/Button&gt;, &lt;Button key=&quot;s&quot; variant=&quot;primary&quot; onClick={() =&gt; setOpen(false)}&gt;Save&lt;/Button&gt;]}&gt;
+          &lt;TextField label=&quot;Title&quot; defaultValue=&quot;Waiting on manager approval for credit&quot; /&gt;
+        &lt;/Dialog&gt;
+      )}
+    &lt;/&gt;
+  );
+}</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Title is the task (“Edit case details”); primary action bottom-right, named for the result.</li><li>Esc and the close button cancel. Don't stack dialogs.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>A focused task or decision that blocks the page until done: edit details, create a record.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Keep the list in view while working → Drawer. Simple yes/no → ConfirmDialog. Small anchored task → Popover.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Title states the task (“Edit case details”).</li><li>Footer: Cancel then the primary action named after the result.</li><li>Pick <code>size</code> by content: sm for short forms, lg for tables.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't open a dialog from a dialog.</li><li>Don't use dialogs for messages that could be inline Alerts.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>open</code></td><td><code>boolean</code></td></tr>
 <tr><td><code>title</code> <span class="req">required</span></td><td><code>string</code></td></tr>
@@ -50,8 +65,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>footer</code></td><td><code>React.ReactNode</code></td></tr>
 <tr><td><code>onClose</code></td><td><code>() =&gt; void; inline?: boolean; children: React.ReactNode; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { Dialog } = window.Tessera;
-const el = React.createElement(Dialog, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { Dialog } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="Tooltip.html"><span class="muted">Previous</span>Tooltip</a><a class="pn next" href="ConfirmDialog.html"><span class="muted">Next</span>ConfirmDialog</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

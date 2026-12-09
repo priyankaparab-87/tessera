@@ -31,25 +31,31 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Data display</p>
 <h1 class="title-1">DescriptionList</h1>
-<div class="preview"><iframe src="../previews/DescriptionList.html" title="DescriptionList live preview" style="height:200px"></iframe><a class="preview-open" href="../previews/DescriptionList.html">Open preview on its own</a></div>
-<div class="doc"><p>Label–value pairs for record details. <code>inline</code> (labels left) in panels and drawers; <code>stacked</code> in dense cards.</p>
-<ul><li><code>size: &#x27;sm&#x27;</code> (12/16 type) inside cards, Kanban cards and compact accordions. Long values wrap.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Read-only key–value details of a record: Order ID, Customer, Status.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Editable values → form fields or InlineEdit. Comparing many records → Table.</p>
-<h2 id="do">Do</h2>
-<ul><li>Use <code>inline</code> in wide panels, <code>stacked</code> with <code>columns={2}</code> in narrow ones, <code>size=&quot;sm&quot;</code> in cards.</li><li>Values can be any component (Badge, Link, CopyInline).</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't use it for more than ~12 pairs; split into Cards or Fieldset-like sections.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-stacked-in-columns" class="sub">Stacked in columns</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Label–value pairs for record details. <code>inline</code> (labels left) in panels and drawers; <code>stacked</code> in dense cards.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/DescriptionList/default.html" title="DescriptionList: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/DescriptionList/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;DescriptionList items={[
+  { term: &#x27;Customer ID&#x27;, description: &lt;CopyInline value=&quot;5508214470&quot; /&gt; },
+  { term: &#x27;Email&#x27;, description: &#x27;dana@example.com&#x27; },
+  { term: &#x27;Login&#x27;, description: &#x27;Single sign-on&#x27; },
+  { term: &#x27;Customer since&#x27;, description: &#x27;Mar 2021&#x27; },
+]} /&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-stacked-in-columns"><h3 class="title-4">Stacked in columns</h3><figure class="ex-stage"><iframe src="../previews/DescriptionList/stacked-in-columns.html" title="DescriptionList: Stacked in columns" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/DescriptionList/stacked-in-columns.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;DescriptionList layout=&quot;stacked&quot; columns={2} items={[
+  { term: &#x27;Order&#x27;, description: &#x27;ORD-48213&#x27; }, { term: &#x27;Total&#x27;, description: &#x27;€ 412.50&#x27; },
+  { term: &#x27;Placed&#x27;, description: &#x27;28 Aug 2026&#x27; }, { term: &#x27;Channel&#x27;, description: &#x27;Web&#x27; },
+]} /&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li><code>size: &#x27;sm&#x27;</code> (12/16 type) inside cards, Kanban cards and compact accordions. Long values wrap.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Read-only key–value details of a record: Order ID, Customer, Status.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Editable values → form fields or InlineEdit. Comparing many records → Table.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Use <code>inline</code> in wide panels, <code>stacked</code> with <code>columns={2}</code> in narrow ones, <code>size=&quot;sm&quot;</code> in cards.</li><li>Values can be any component (Badge, Link, CopyInline).</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't use it for more than ~12 pairs; split into Cards or Fieldset-like sections.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>items</code> <span class="req">required</span></td><td><code>Array&lt;{ term: React.ReactNode; description: React.ReactNode }&gt;</code></td></tr>
 <tr><td><code>layout</code></td><td><code>&#x27;inline&#x27; | &#x27;stacked&#x27;</code></td></tr>
 <tr><td><code>columns</code></td><td><code>1 | 2</code></td></tr>
 <tr><td><code>size</code></td><td><code>&#x27;sm&#x27; | &#x27;md&#x27;</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { DescriptionList } = window.Tessera;
-const el = React.createElement(DescriptionList, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { DescriptionList } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="CopyInline.html"><span class="muted">Previous</span>CopyInline</a><a class="pn next" href="Stat.html"><span class="muted">Next</span>Stat</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

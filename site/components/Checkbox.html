@@ -31,25 +31,27 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">Checkbox</h1>
-<div class="preview"><iframe src="../previews/Checkbox.html" title="Checkbox live preview" style="height:110px"></iframe><a class="preview-open" href="../previews/Checkbox.html">Open preview on its own</a></div>
-<div class="doc"><p>Turns an option on or off as part of a form that is saved later. For instant on/off settings use Switch.</p>
-<ul><li>Label is a short statement of what becomes true.</li><li><code>indeterminate</code> for a parent whose children are partly selected.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Turn one option on or off as part of a form that's saved later; agree to terms.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Setting that applies immediately → Switch. One choice from a set → Radio. Several related options → CheckboxGroup.</p>
-<h2 id="do">Do</h2>
-<ul><li>Write the label as what becomes true (“Notify the assignee”).</li><li>Use <code>indeterminate</code> for a parent with partly selected children.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't use negative labels (“Don't send email”).</li><li>Don't use a checkbox to trigger an action.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-states" class="sub">States</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Turns an option on or off as part of a form that is saved later. For instant on/off settings use Switch.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/Checkbox/default.html" title="Checkbox: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Checkbox/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Checkbox defaultChecked&gt;Notify the assignee&lt;/Checkbox&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-states"><h3 class="title-4">States</h3><p class="muted">Unchecked, indeterminate for a partly selected group, and disabled.</p><figure class="ex-stage"><iframe src="../previews/Checkbox/states.html" title="Checkbox: States" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Checkbox/states.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;&gt;
+  &lt;Checkbox&gt;Include closed cases&lt;/Checkbox&gt;
+  &lt;Checkbox indeterminate&gt;Select all&lt;/Checkbox&gt;
+  &lt;Checkbox disabled&gt;Archive automatically&lt;/Checkbox&gt;
+&lt;/&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Label is a short statement of what becomes true.</li><li><code>indeterminate</code> for a parent whose children are partly selected.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Turn one option on or off as part of a form that's saved later; agree to terms.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Setting that applies immediately → Switch. One choice from a set → Radio. Several related options → CheckboxGroup.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Write the label as what becomes true (“Notify the assignee”).</li><li>Use <code>indeterminate</code> for a parent with partly selected children.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't use negative labels (“Don't send email”).</li><li>Don't use a checkbox to trigger an action.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>checked</code></td><td><code>boolean</code></td></tr>
 <tr><td><code>defaultChecked</code></td><td><code>boolean</code></td></tr>
 <tr><td><code>indeterminate</code></td><td><code>boolean</code></td></tr>
 <tr><td><code>onChange</code></td><td><code>(e: any) =&gt; void; disabled?: boolean; children?: React.ReactNode; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { Checkbox } = window.Tessera;
-const el = React.createElement(Checkbox, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { Checkbox } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="MultiSelect.html"><span class="muted">Previous</span>MultiSelect</a><a class="pn next" href="CheckboxGroup.html"><span class="muted">Next</span>CheckboxGroup</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

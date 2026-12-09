@@ -31,17 +31,15 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">TextArea</h1>
-<div class="preview"><iframe src="../previews/TextArea.html" title="TextArea live preview" style="height:170px"></iframe><a class="preview-open" href="../previews/TextArea.html">Open preview on its own</a></div>
-<div class="doc"><p>Multi-line text. Same label, help and error rules as TextField.</p>
-<ul><li>Set <code>rows</code> to the expected length; it resizes vertically.</li><li>Use <code>maxLength</code> to show a live count beside the label.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Multi-line text: notes, descriptions, messages.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>One line → TextField. Rich formatting → not covered by Tessera; ask before adding.</p>
-<h2 id="do">Do</h2>
-<ul><li>Set <code>rows</code> to the expected length (4 by default).</li><li>Use <code>maxLength</code> when there is a hard limit; the counter appears automatically.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't use it for structured data that could be separate fields.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-error" class="sub">Error</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Multi-line text. Same label, help and error rules as TextField.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/TextArea/default.html" title="TextArea: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/TextArea/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;TextArea label=&quot;Internal note&quot; placeholder=&quot;Add context for the next agent&quot; maxLength={280} description=&quot;Only your team can see this.&quot; /&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-error"><h3 class="title-4">Error</h3><p class="muted">The error replaces the description and says how to fix it.</p><figure class="ex-stage"><iframe src="../previews/TextArea/error.html" title="TextArea: Error" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/TextArea/error.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;TextArea label=&quot;Reason for credit&quot; defaultValue=&quot;Item arrived damaged&quot; error=&quot;Add at least 20 characters.&quot; required /&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Set <code>rows</code> to the expected length; it resizes vertically.</li><li>Use <code>maxLength</code> to show a live count beside the label.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Multi-line text: notes, descriptions, messages.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>One line → TextField. Rich formatting → not covered by Tessera; ask before adding.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Set <code>rows</code> to the expected length (4 by default).</li><li>Use <code>maxLength</code> when there is a hard limit; the counter appears automatically.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't use it for structured data that could be separate fields.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>label</code></td><td><code>string</code></td></tr>
 <tr><td><code>placeholder</code></td><td><code>string</code></td></tr>
@@ -49,8 +47,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>defaultValue</code></td><td><code>string</code></td></tr>
 <tr><td><code>onChange</code></td><td><code>(v: string) =&gt; void; rows?: number; maxLength?: number; description?: string; error?: string; required?: boolean; disabled?: boolean; readOnly?: boolean; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { TextArea } = window.Tessera;
-const el = React.createElement(TextArea, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { TextArea } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="TextField.html"><span class="muted">Previous</span>TextField</a><a class="pn next" href="NumberField.html"><span class="muted">Next</span>NumberField</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

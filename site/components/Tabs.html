@@ -31,25 +31,24 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Navigation</p>
 <h1 class="title-1">Tabs</h1>
-<div class="preview"><iframe src="../previews/Tabs.html" title="Tabs live preview" style="height:80px"></iframe><a class="preview-open" href="../previews/Tabs.html">Open preview on its own</a></div>
-<div class="doc"><p>Switches between views of the same object. The selected tab gets <code>text-accent</code> and a 3px <code>accent</code> bar.</p>
-<ul><li>Labels are nouns, one or two words. <code>count</code> shows how many items a tab holds.</li><li>Keep tabs to one row; use SideNav for app-level sections.</li><li>← → Home End move between tabs (disabled tabs are skipped). Labels over 240px are cut with an ellipsis; extra tabs scroll sideways.</li><li><code>size: &#x27;sm&#x27;</code> (32px) for tabs inside cards and panels.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Switch between sections of the same page or record: Orders / Notes / Cases.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>App-level sections → SideNav or TopNav. Views of the same data → SegmentedControl. Steps in order → Stepper.</p>
-<h2 id="do">Do</h2>
-<ul><li>Keep labels to one or two nouns; add <code>count</code> when helpful.</li><li>Use <code>size=&quot;sm&quot;</code> inside cards and panels.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't wrap tabs onto two rows.</li><li>Don't use tabs for sequential steps.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Switches between views of the same object. The selected tab gets <code>text-accent</code> and a 3px <code>accent</code> bar.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/Tabs/default.html" title="Tabs: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Tabs/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Tabs label=&quot;Customer records&quot; defaultValue=&quot;cases&quot; items={[
+  { id: &#x27;orders&#x27;, label: &#x27;Orders&#x27;, count: 7 }, { id: &#x27;notes&#x27;, label: &#x27;Notes&#x27; }, { id: &#x27;quotes&#x27;, label: &#x27;Quotes&#x27; },
+  { id: &#x27;cases&#x27;, label: &#x27;Cases&#x27;, count: 5 }, { id: &#x27;addresses&#x27;, label: &#x27;Addresses&#x27;, count: 4 },
+]} /&gt;</code></pre></figure>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Labels are nouns, one or two words. <code>count</code> shows how many items a tab holds.</li><li>Keep tabs to one row; use SideNav for app-level sections.</li><li>← → Home End move between tabs (disabled tabs are skipped). Labels over 240px are cut with an ellipsis; extra tabs scroll sideways.</li><li><code>size: &#x27;sm&#x27;</code> (32px) for tabs inside cards and panels.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Switch between sections of the same page or record: Orders / Notes / Cases.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>App-level sections → SideNav or TopNav. Views of the same data → SegmentedControl. Steps in order → Stepper.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Keep labels to one or two nouns; add <code>count</code> when helpful.</li><li>Use <code>size=&quot;sm&quot;</code> inside cards and panels.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't wrap tabs onto two rows.</li><li>Don't use tabs for sequential steps.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>items</code> <span class="req">required</span></td><td><code>Array&lt;{ id: string; label: string; count?: number; icon?: string; disabled?: boolean }&gt;</code></td></tr>
 <tr><td><code>value</code></td><td><code>string</code></td></tr>
 <tr><td><code>defaultValue</code></td><td><code>string</code></td></tr>
 <tr><td><code>onChange</code></td><td><code>(id: string) =&gt; void; label?: string; size?: &#x27;sm&#x27; | &#x27;md&#x27;; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { Tabs } = window.Tessera;
-const el = React.createElement(Tabs, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { Tabs } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="EmptyState.html"><span class="muted">Previous</span>EmptyState</a><a class="pn next" href="TopNav.html"><span class="muted">Next</span>TopNav</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

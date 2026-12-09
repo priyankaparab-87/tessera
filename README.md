@@ -38,7 +38,7 @@ Theme with attributes on `<html>` (`data-theme`, `data-accent`, `data-font`) or 
 | `dist/styles.css` | `tokens.css` and `bundle.css` in one file, generated |
 | `dist/bundle.js` | The components for a script tag, as `window.Tessera`; needs React on the page. The source the package is built from |
 | `dist/index.d.ts` | Types and usage notes for every component |
-| `docs/` | The brand book (`README.md`), the guides for developers and designers, and each component's guidelines and preview |
+| `docs/` | The brand book (`README.md`), the guides for developers and designers, and each component's guidelines (`README.md`) and examples (`examples.jsx`) |
 | `scripts/build.py` | Builds `dist/tokens.css`, the package files and the docs site into `site/` |
 | `package.json` | The npm package: `tessera-design-system` |
 | `site/` | The built docs site, deployed as is |
@@ -50,10 +50,23 @@ Theme with attributes on `<html>` (`data-theme`, `data-accent`, `data-font`) or 
 ## Build the docs
 
 ```sh
+npm install
 python3 scripts/build.py
 ```
 
-Python 3 standard library only. Open `site/index.html` through any static server.
+Needs Python 3 and Node 18 or later. Run `npm install` once first: it installs esbuild, which compiles each component's `examples.jsx` into the live examples on its page. Open `site/index.html` through any static server.
+
+### Component examples
+
+Each component's page is built from `docs/components/<Name>/examples.jsx`. Start each example with a header line and an optional one-line note, then the JSX:
+
+```jsx
+// @example Disabled | width=360
+// Short note shown under the title.
+<TextField label="Customer ID" defaultValue="5508214470" disabled />
+```
+
+All components are in scope by name. Options after the title: `width=N` caps the example's width, `align=stretch` makes it full width, `align=start` puts it at the left, and `height=N` keeps room for an open menu or popover, which isn't counted in the frame's height. An example can also be a `function Example() { … }` that uses React state. The first example is the one at the top of the page.
 
 ## Release a version
 

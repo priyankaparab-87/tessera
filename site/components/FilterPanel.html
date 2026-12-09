@@ -31,23 +31,23 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Patterns</p>
 <h1 class="title-1">FilterPanel</h1>
-<div class="preview"><iframe src="../previews/FilterPanel.html" title="FilterPanel live preview" style="height:470px"></iframe><a class="preview-open" href="../previews/FilterPanel.html">Open preview on its own</a></div>
-<div class="doc"><p>Side panel of grouped filters for advanced filtering. Opens from FilterBar's “More filters”; applies on “Apply filters”.</p>
-<h2 id="when-to-use">When to use</h2>
-<p>Many grouped filters in a side panel for data-heavy pages.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>A few filters → FilterBar.</p>
-<h2 id="do">Do</h2>
-<ul><li>Group filters with titles and counts; put Apply in the footer.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't apply filters on every click and also show an Apply button; pick one model.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Side panel of grouped filters for advanced filtering. Opens from FilterBar's “More filters”; applies on “Apply filters”.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/FilterPanel/default.html" title="FilterPanel: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/FilterPanel/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;FilterPanel groups={[
+  { id: &#x27;s&#x27;, title: &#x27;Status&#x27;, options: [&#x27;Open&#x27;, &#x27;In progress&#x27;, &#x27;Waiting for customer&#x27;, &#x27;Closed&#x27;], selected: [&#x27;Open&#x27;, &#x27;In progress&#x27;] },
+  { id: &#x27;c&#x27;, title: &#x27;Channel&#x27;, options: [&#x27;Email&#x27;, &#x27;Phone&#x27;, &#x27;Chat&#x27;] },
+  { id: &#x27;r&#x27;, title: &#x27;Region&#x27;, options: [&#x27;Europe&#x27;, &#x27;North America&#x27;, &#x27;India&#x27;] },
+]} /&gt;</code></pre></figure>
+<h2 id="guidelines">Guidelines</h2>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Many grouped filters in a side panel for data-heavy pages.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>A few filters → FilterBar.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Group filters with titles and counts; put Apply in the footer.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't apply filters on every click and also show an Apply button; pick one model.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>groups</code> <span class="req">required</span></td><td><code>Array&lt;{ id: string; title: string; options: string[]; selected?: string[] }&gt;</code></td></tr>
 <tr><td><code>title</code></td><td><code>string</code></td></tr>
 <tr><td><code>applyLabel</code></td><td><code>string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { FilterPanel } = window.Tessera;
-const el = React.createElement(FilterPanel, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { FilterPanel } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="FilterBar.html"><span class="muted">Previous</span>FilterBar</a><a class="pn next" href="KanbanColumn.html"><span class="muted">Next</span>KanbanColumn</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

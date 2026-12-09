@@ -31,24 +31,23 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Actions</p>
 <h1 class="title-1">CopyButton</h1>
-<div class="preview"><iframe src="../previews/CopyButton.html" title="CopyButton live preview" style="height:72px"></iframe><a class="preview-open" href="../previews/CopyButton.html">Open preview on its own</a></div>
-<div class="doc"><p>Copies a value to the clipboard and confirms with a check for 1.6s.</p>
-<ul><li>Place it directly after the value it copies (IDs, emails, keys); set the value in <code>mono</code> when it is an ID.</li><li>Give a specific <code>label</code> (“Copy company ID”) for screen readers.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Copy an ID, key, URL or code sample in one click.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>A value shown inline with its copy action → CopyInline.</p>
-<h2 id="do">Do</h2>
-<ul><li>Place it right after the value it copies.</li><li>Set <code>label</code> to say what is copied (“Copy order ID”).</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't use it for long text the user may want to edit first.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Copies a value to the clipboard and confirms with a check for 1.6s.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/CopyButton/default.html" title="CopyButton: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/CopyButton/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;&gt;
+  &lt;span className=&quot;mono&quot;&gt;org_7Q2M9X4KD1&lt;/span&gt;
+  &lt;CopyButton value=&quot;org_7Q2M9X4KD1&quot; label=&quot;Copy company ID&quot; /&gt;
+&lt;/&gt;</code></pre></figure>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Place it directly after the value it copies (IDs, emails, keys); set the value in <code>mono</code> when it is an ID.</li><li>Give a specific <code>label</code> (“Copy company ID”) for screen readers.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Copy an ID, key, URL or code sample in one click.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>A value shown inline with its copy action → CopyInline.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Place it right after the value it copies.</li><li>Set <code>label</code> to say what is copied (“Copy order ID”).</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't use it for long text the user may want to edit first.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>value</code> <span class="req">required</span></td><td><code>string</code></td></tr>
 <tr><td><code>label</code></td><td><code>string</code></td></tr>
 <tr><td><code>showLabel</code></td><td><code>boolean</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { CopyButton } = window.Tessera;
-const el = React.createElement(CopyButton, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { CopyButton } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="Link.html"><span class="muted">Previous</span>Link</a><a class="pn next" href="TextField.html"><span class="muted">Next</span>TextField</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

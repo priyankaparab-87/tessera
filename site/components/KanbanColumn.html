@@ -31,16 +31,22 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Patterns</p>
 <h1 class="title-1">KanbanColumn</h1>
-<div class="preview"><iframe src="../previews/KanbanColumn.html" title="KanbanColumn live preview" style="height:520px"></iframe><a class="preview-open" href="../previews/KanbanColumn.html">Open preview on its own</a></div>
-<div class="doc"><p>A board column of cards for status-based workflows. Header shows status dot, name and count; empty columns say so instead of collapsing.</p>
-<h2 id="when-to-use">When to use</h2>
-<p>A status column on a board, holding KanbanCards.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Comparing many fields → Table.</p>
-<h2 id="do">Do</h2>
-<ul><li>Name columns after statuses; show the count.</li><li>Show an empty message in empty columns.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't use more than ~6 columns.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-empty" class="sub">Empty</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">A board column of cards for status-based workflows. Header shows status dot, name and count; empty columns say so instead of collapsing.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/KanbanColumn/default.html" title="KanbanColumn: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/KanbanColumn/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;div style={{ display: &#x27;flex&#x27;, gap: 12, alignItems: &#x27;flex-start&#x27; }}&gt;
+  &lt;KanbanColumn title=&quot;Open&quot; tone=&quot;info&quot;&gt;
+    &lt;KanbanCard id=&quot;CS-136&quot; priority=&quot;Low&quot; title=&quot;Refund requested for a damaged item&quot; fields={[{ term: &#x27;Order&#x27;, description: &#x27;ORD-48213&#x27; }]} updated=&quot;1 Sep, 08:56&quot; assignee=&quot;Ana Ortiz&quot; /&gt;
+    &lt;KanbanCard id=&quot;CS-137&quot; priority=&quot;High&quot; title=&quot;Waiting on manager approval for credit&quot; updated=&quot;2 Sep, 10:12&quot; assignee=&quot;Lina Park&quot; /&gt;
+  &lt;/KanbanColumn&gt;
+  &lt;KanbanColumn title=&quot;In progress&quot; tone=&quot;accent&quot;&gt;
+    &lt;KanbanCard id=&quot;CS-138&quot; priority=&quot;Medium&quot; title=&quot;Replacement shipped and confirmed&quot; updated=&quot;3 Sep, 16:45&quot; assignee=&quot;Tom Becker&quot; /&gt;
+  &lt;/KanbanColumn&gt;
+&lt;/div&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-empty"><h3 class="title-4">Empty</h3><p class="muted">An empty column keeps its place so cards can be dropped in.</p><figure class="ex-stage"><iframe src="../previews/KanbanColumn/empty.html" title="KanbanColumn: Empty" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/KanbanColumn/empty.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;KanbanColumn title=&quot;Waiting for approval&quot; tone=&quot;warning&quot; /&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>A status column on a board, holding KanbanCards.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Comparing many fields → Table.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Name columns after statuses; show the count.</li><li>Show an empty message in empty columns.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't use more than ~6 columns.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>title</code> <span class="req">required</span></td><td><code>string</code></td></tr>
 <tr><td><code>tone</code></td><td><code>&#x27;neutral&#x27; | &#x27;accent&#x27; | &#x27;info&#x27; | &#x27;success&#x27; | &#x27;warning&#x27; | &#x27;critical&#x27;</code></td></tr>
@@ -48,8 +54,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>emptyText</code></td><td><code>string</code></td></tr>
 <tr><td><code>children</code></td><td><code>React.ReactNode</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { KanbanColumn } = window.Tessera;
-const el = React.createElement(KanbanColumn, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { KanbanColumn } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="FilterPanel.html"><span class="muted">Previous</span>FilterPanel</a><a class="pn next" href="KanbanCard.html"><span class="muted">Next</span>KanbanCard</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

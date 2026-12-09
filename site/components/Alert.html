@@ -31,17 +31,23 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Feedback</p>
 <h1 class="title-1">Alert</h1>
-<div class="preview"><iframe src="../previews/Alert.html" title="Alert live preview" style="height:260px"></iframe><a class="preview-open" href="../previews/Alert.html">Open preview on its own</a></div>
-<div class="doc"><p>An inline message about the page or a section. Tones: <code>info</code>, <code>success</code>, <code>warning</code>, <code>critical</code>, each with its own icon.</p>
-<ul><li>Title states what happened; body says what to do next. Plain words, no blame.</li><li><code>critical</code> is announced immediately (role alert); others are polite.</li><li>Use <code>dismissible</code> only for messages that don't need to stay.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>A message about a section or form: validation summary, warning about this record.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Whole page or app → Banner. Result of the user's action → Toast. Field-level error → the field's <code>error</code>.</p>
-<h2 id="do">Do</h2>
-<ul><li>Title says what happened; body says what to do next.</li><li>Match <code>tone</code> to severity.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't stack several alerts; combine them.</li><li>Don't use critical tone for information.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-with-an-action" class="sub">With an action</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">An inline message about the page or a section. Tones: <code>info</code>, <code>success</code>, <code>warning</code>, <code>critical</code>, each with its own icon.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/Alert/tones.html" title="Alert: Tones" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Alert/tones.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;&gt;
+  &lt;Alert tone=&quot;info&quot; title=&quot;Your export is running&quot;&gt;You can leave this page. We’ll email you when the file is ready.&lt;/Alert&gt;
+  &lt;Alert tone=&quot;success&quot; title=&quot;Case closed&quot; /&gt;
+  &lt;Alert tone=&quot;warning&quot; title=&quot;Credit approval pending&quot;&gt;A manager approves credits over 20%.&lt;/Alert&gt;
+  &lt;Alert tone=&quot;critical&quot; title=&quot;Couldn’t save the case&quot;&gt;Check your connection and try again.&lt;/Alert&gt;
+&lt;/&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-with-an-action"><h3 class="title-4">With an action</h3><p class="muted">A button for the next step; dismissible adds a close button.</p><figure class="ex-stage"><iframe src="../previews/Alert/with-an-action.html" title="Alert: With an action" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Alert/with-an-action.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;&gt;
+  &lt;Alert tone=&quot;critical&quot; title=&quot;Couldn’t save the case&quot; action={&lt;Button size=&quot;sm&quot;&gt;Try again&lt;/Button&gt;}&gt;Check your connection and try again.&lt;/Alert&gt;
+  &lt;Alert tone=&quot;success&quot; title=&quot;Case closed&quot; dismissible /&gt;
+&lt;/&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Title states what happened; body says what to do next. Plain words, no blame.</li><li><code>critical</code> is announced immediately (role alert); others are polite.</li><li>Use <code>dismissible</code> only for messages that don't need to stay.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>A message about a section or form: validation summary, warning about this record.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Whole page or app → Banner. Result of the user's action → Toast. Field-level error → the field's <code>error</code>.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Title says what happened; body says what to do next.</li><li>Match <code>tone</code> to severity.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't stack several alerts; combine them.</li><li>Don't use critical tone for information.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>tone</code></td><td><code>&#x27;info&#x27; | &#x27;success&#x27; | &#x27;warning&#x27; | &#x27;critical&#x27;</code></td></tr>
 <tr><td><code>title</code></td><td><code>React.ReactNode</code></td></tr>
@@ -49,8 +55,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>dismissible</code></td><td><code>boolean</code></td></tr>
 <tr><td><code>children</code></td><td><code>React.ReactNode</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { Alert } = window.Tessera;
-const el = React.createElement(Alert, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { Alert } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="CommandPalette.html"><span class="muted">Previous</span>CommandPalette</a><a class="pn next" href="Banner.html"><span class="muted">Next</span>Banner</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

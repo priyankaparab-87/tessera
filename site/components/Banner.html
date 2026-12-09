@@ -31,16 +31,16 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Feedback</p>
 <h1 class="title-1">Banner</h1>
-<div class="preview"><iframe src="../previews/Banner.html" title="Banner live preview" style="height:220px"></iframe><a class="preview-open" href="../previews/Banner.html">Open preview on its own</a></div>
-<div class="doc"><p>Page- or app-level message that sits across the top of the content. Use for system state that affects the whole page; use Alert for a section.</p>
-<h2 id="when-to-use">When to use</h2>
-<p>Page- or app-wide state: maintenance, trial ending, payments failing.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>One section → Alert. Confirmation of an action → Toast.</p>
-<h2 id="do">Do</h2>
-<ul><li>Place it at the top of the content, full width.</li><li>Offer one action that resolves it.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't show more than one banner at a time.</li><li>Don't use banners for marketing.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Page- or app-level message that sits across the top of the content. Use for system state that affects the whole page; use Alert for a section.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/Banner/tones.html" title="Banner: Tones" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Banner/tones.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;&gt;
+  &lt;Banner tone=&quot;info&quot; title=&quot;Scheduled maintenance&quot; action={&lt;Button size=&quot;sm&quot;&gt;Details&lt;/Button&gt;}&gt;Saturday 02:00–03:00 UTC. Exports will pause.&lt;/Banner&gt;
+  &lt;Banner tone=&quot;warning&quot; dismissible&gt;Your trial ends in 3 days.&lt;/Banner&gt;
+  &lt;Banner tone=&quot;critical&quot; title=&quot;Payments are failing.&quot; action={&lt;Button size=&quot;sm&quot;&gt;View status&lt;/Button&gt;}&gt;New orders can’t be charged.&lt;/Banner&gt;
+&lt;/&gt;</code></pre></figure>
+<h2 id="guidelines">Guidelines</h2>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Page- or app-wide state: maintenance, trial ending, payments failing.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>One section → Alert. Confirmation of an action → Toast.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Place it at the top of the content, full width.</li><li>Offer one action that resolves it.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't show more than one banner at a time.</li><li>Don't use banners for marketing.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>tone</code></td><td><code>&#x27;info&#x27; | &#x27;success&#x27; | &#x27;warning&#x27; | &#x27;critical&#x27;</code></td></tr>
 <tr><td><code>title</code></td><td><code>string</code></td></tr>
@@ -48,8 +48,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>dismissible</code></td><td><code>boolean</code></td></tr>
 <tr><td><code>children</code> <span class="req">required</span></td><td><code>React.ReactNode</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { Banner } = window.Tessera;
-const el = React.createElement(Banner, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { Banner } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="Alert.html"><span class="muted">Previous</span>Alert</a><a class="pn next" href="ProgressBar.html"><span class="muted">Next</span>ProgressBar</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

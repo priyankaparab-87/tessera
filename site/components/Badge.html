@@ -31,25 +31,29 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Data display</p>
 <h1 class="title-1">Badge</h1>
-<div class="preview"><iframe src="../previews/Badge.html" title="Badge live preview" style="height:72px"></iframe><a class="preview-open" href="../previews/Badge.html">Open preview on its own</a></div>
-<div class="doc"><p>A short, non-interactive label for status, priority or category.</p>
-<ul><li>Tones carry meaning: <code>critical</code> (blocking, high priority, failed), <code>warning</code> (needs attention, medium), <code>success</code> (done), <code>info</code> (in progress), <code>accent</code> (highlighted), <code>new</code> (new or beta), <code>neutral</code> (default, low).</li><li>Priority scale: Low = neutral, Medium = warning, High = critical.</li><li>One or two words, sentence case. The word carries the meaning; colour only reinforces it. Use Tag for interactive labels.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Show read-only status, priority or a count: Paid, High, Beta.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>User-added labels or removable filters → Tag.</p>
-<h2 id="do">Do</h2>
-<ul><li>Use one or two words; the word carries the meaning.</li><li>Use tones consistently: success = done, warning = needs attention, critical = blocking.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't make badges clickable.</li><li>Don't use status colours for decoration.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">A short, non-interactive label for status, priority or category.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/Badge/tones.html" title="Badge: Tones" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Badge/tones.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;&gt;
+  &lt;Badge&gt;Low&lt;/Badge&gt;
+  &lt;Badge tone=&quot;warning&quot;&gt;Medium&lt;/Badge&gt;
+  &lt;Badge tone=&quot;critical&quot;&gt;High&lt;/Badge&gt;
+  &lt;Badge tone=&quot;info&quot;&gt;In progress&lt;/Badge&gt;
+  &lt;Badge tone=&quot;success&quot; icon=&quot;check&quot;&gt;Closed&lt;/Badge&gt;
+  &lt;Badge tone=&quot;accent&quot;&gt;VIP&lt;/Badge&gt;
+  &lt;Badge tone=&quot;new&quot;&gt;New&lt;/Badge&gt;
+&lt;/&gt;</code></pre></figure>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Tones carry meaning: <code>critical</code> (blocking, high priority, failed), <code>warning</code> (needs attention, medium), <code>success</code> (done), <code>info</code> (in progress), <code>accent</code> (highlighted), <code>new</code> (new or beta), <code>neutral</code> (default, low).</li><li>Priority scale: Low = neutral, Medium = warning, High = critical.</li><li>One or two words, sentence case. The word carries the meaning; colour only reinforces it. Use Tag for interactive labels.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Show read-only status, priority or a count: Paid, High, Beta.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>User-added labels or removable filters → Tag.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Use one or two words; the word carries the meaning.</li><li>Use tones consistently: success = done, warning = needs attention, critical = blocking.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't make badges clickable.</li><li>Don't use status colours for decoration.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>tone</code></td><td><code>&#x27;neutral&#x27; | &#x27;accent&#x27; | &#x27;info&#x27; | &#x27;success&#x27; | &#x27;warning&#x27; | &#x27;critical&#x27; | &#x27;new&#x27;</code></td></tr>
 <tr><td><code>size</code></td><td><code>&#x27;md&#x27; | &#x27;lg&#x27;</code></td></tr>
 <tr><td><code>icon</code></td><td><code>string</code></td></tr>
 <tr><td><code>children</code> <span class="req">required</span></td><td><code>React.ReactNode</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { Badge } = window.Tessera;
-const el = React.createElement(Badge, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { Badge } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="Table.html"><span class="muted">Previous</span>Table</a><a class="pn next" href="Tag.html"><span class="muted">Next</span>Tag</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

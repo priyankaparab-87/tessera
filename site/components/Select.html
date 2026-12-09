@@ -31,17 +31,15 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Forms</p>
 <h1 class="title-1">Select</h1>
-<div class="preview"><iframe src="../previews/Select.html" title="Select live preview" style="height:120px"></iframe><a class="preview-open" href="../previews/Select.html">Open preview on its own</a></div>
-<div class="doc"><p>Pick one option from a short list (up to ~15). Use SearchField-style filtering for longer lists.</p>
-<ul><li>The placeholder names the choice (“Filter by priority”); options are sentence case.</li><li>Same label, help and error rules as TextField.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Pick one option from a known list of about 3–15 items.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>2–6 options that should be visible → RadioGroup. Long list or needs typing → Combobox. Several values → MultiSelect or CheckboxGroup.</p>
-<h2 id="do">Do</h2>
-<ul><li>Order options logically (frequency, alphabetical or natural order).</li><li>Use a <code>placeholder</code> like “Select a status” when there is no default.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't use it for yes/no; use Switch or Checkbox.</li><li>Don't hide a critical choice inside a Select if comparing options matters.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-placeholder" class="sub">Placeholder</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Pick one option from a short list (up to ~15). Use SearchField-style filtering for longer lists.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/Select/default.html" title="Select: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Select/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Select label=&quot;Assignee&quot; defaultValue=&quot;Lina Park&quot; options={[&#x27;Ana Ortiz&#x27;, &#x27;Lina Park&#x27;, &#x27;Tom Becker&#x27;]} /&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-placeholder"><h3 class="title-4">Placeholder</h3><p class="muted">With no value yet, the placeholder says what to pick.</p><figure class="ex-stage"><iframe src="../previews/Select/placeholder.html" title="Select: Placeholder" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Select/placeholder.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;Select label=&quot;Priority&quot; placeholder=&quot;Filter by priority&quot; options={[&#x27;Low&#x27;, &#x27;Medium&#x27;, &#x27;High&#x27;]} /&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>The placeholder names the choice (“Filter by priority”); options are sentence case.</li><li>Same label, help and error rules as TextField.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Pick one option from a known list of about 3–15 items.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>2–6 options that should be visible → RadioGroup. Long list or needs typing → Combobox. Several values → MultiSelect or CheckboxGroup.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Order options logically (frequency, alphabetical or natural order).</li><li>Use a <code>placeholder</code> like “Select a status” when there is no default.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't use it for yes/no; use Switch or Checkbox.</li><li>Don't hide a critical choice inside a Select if comparing options matters.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>options</code> <span class="req">required</span></td><td><code>Array&lt;string | { value: string; label: string }&gt;</code></td></tr>
 <tr><td><code>label</code></td><td><code>string</code></td></tr>
@@ -50,8 +48,8 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <tr><td><code>defaultValue</code></td><td><code>string</code></td></tr>
 <tr><td><code>onChange</code></td><td><code>(e: any) =&gt; void; description?: string; error?: string; required?: boolean; disabled?: boolean; size?: &#x27;sm&#x27; | &#x27;md&#x27; | &#x27;lg&#x27;; className?: string</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { Select } = window.Tessera;
-const el = React.createElement(Select, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { Select } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="SearchField.html"><span class="muted">Previous</span>SearchField</a><a class="pn next" href="Combobox.html"><span class="muted">Next</span>Combobox</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

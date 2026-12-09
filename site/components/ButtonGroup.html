@@ -31,24 +31,29 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Actions</p>
 <h1 class="title-1">ButtonGroup</h1>
-<div class="preview"><iframe src="../previews/ButtonGroup.html" title="ButtonGroup live preview" style="height:120px"></iframe><a class="preview-open" href="../previews/ButtonGroup.html">Open preview on its own</a></div>
-<div class="doc"><p>Groups related buttons. Default spacing is <code>space-8</code>; <code>attached</code> joins them into one control.</p>
-<ul><li>Order: least to most important, so the primary action sits on the right.</li><li>Use attached groups for a few equal-weight actions; use SegmentedControl when exactly one option is selected.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Keep two or more related buttons together with consistent spacing (dialog footers, form actions).</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Exactly one option is selected at a time → SegmentedControl. Many actions → MenuButton.</p>
-<h2 id="do">Do</h2>
-<ul><li>Order least to most important; the primary action is on the right.</li><li>Use <code>attached</code> only for a few equal-weight actions that act on the same object.</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't mix sizes within a group.</li><li>Don't use an attached group to show selection; that is SegmentedControl.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#examples">Examples</a><a href="#ex-attached" class="sub">Attached</a><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">Groups related buttons. Default spacing is <code>space-8</code>; <code>attached</code> joins them into one control.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/ButtonGroup/default.html" title="ButtonGroup: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/ButtonGroup/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;ButtonGroup&gt;
+  &lt;Button&gt;Cancel&lt;/Button&gt;
+  &lt;Button variant=&quot;primary&quot;&gt;Save changes&lt;/Button&gt;
+&lt;/ButtonGroup&gt;</code></pre></figure>
+<h2 id="examples">Examples</h2>
+<section class="ex" id="ex-attached"><h3 class="title-4">Attached</h3><p class="muted">attached joins the buttons into one control, for switching views.</p><figure class="ex-stage"><iframe src="../previews/ButtonGroup/attached.html" title="ButtonGroup: Attached" data-autoheight loading="lazy" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/ButtonGroup/attached.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;ButtonGroup attached&gt;
+  &lt;Button iconStart=&quot;list&quot;&gt;List&lt;/Button&gt;
+  &lt;Button iconStart=&quot;board&quot;&gt;Board&lt;/Button&gt;
+  &lt;Button iconStart=&quot;calendar&quot;&gt;Calendar&lt;/Button&gt;
+&lt;/ButtonGroup&gt;</code></pre></figure></section>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Order: least to most important, so the primary action sits on the right.</li><li>Use attached groups for a few equal-weight actions; use SegmentedControl when exactly one option is selected.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Keep two or more related buttons together with consistent spacing (dialog footers, form actions).</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Exactly one option is selected at a time → SegmentedControl. Many actions → MenuButton.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Order least to most important; the primary action is on the right.</li><li>Use <code>attached</code> only for a few equal-weight actions that act on the same object.</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't mix sizes within a group.</li><li>Don't use an attached group to show selection; that is SegmentedControl.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>attached</code></td><td><code>boolean</code></td></tr>
 <tr><td><code>label</code></td><td><code>string</code></td></tr>
 <tr><td><code>children</code> <span class="req">required</span></td><td><code>React.ReactNode</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { ButtonGroup } = window.Tessera;
-const el = React.createElement(ButtonGroup, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { ButtonGroup } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="IconButton.html"><span class="muted">Previous</span>IconButton</a><a class="pn next" href="SplitButton.html"><span class="muted">Next</span>SplitButton</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>

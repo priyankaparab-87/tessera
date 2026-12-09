@@ -94,4 +94,33 @@
       }
     });
   }
+
+  /* Examples: frames size to their content; Show code and Copy. */
+  function fit(f) {
+    try {
+      var d = f.contentDocument; if (!d || !d.body) return;
+      var set = function () { var r = d.getElementById('root') || d.body; f.style.height = Math.ceil(r.getBoundingClientRect().height) + 'px'; };
+      set();
+      if (window.ResizeObserver) new ResizeObserver(set).observe(d.body);
+    } catch (e) {}
+  }
+  document.querySelectorAll('iframe[data-autoheight]').forEach(function (f) {
+    f.addEventListener('load', function () { fit(f); });
+    if (f.contentDocument && f.contentDocument.readyState === 'complete') fit(f);
+  });
+  document.querySelectorAll('[data-ex-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var pre = b.closest('.ex-stage').querySelector('.ex-code');
+      var open = pre.hidden; pre.hidden = !open;
+      b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide code' : 'Show code';
+    });
+  });
+  document.querySelectorAll('[data-ex-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var code = b.closest('.ex-stage').querySelector('.ex-code code').textContent;
+      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(function () {
+        b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      }, function () {});
+    });
+  });
 })();

@@ -31,25 +31,25 @@ window.addEventListener('message',function(e){var d=e.data&&e.data.tesseraTheme;
 <main id="main" class="main">
 <p class="eyebrow">Data display</p>
 <h1 class="title-1">Avatar</h1>
-<div class="preview"><iframe src="../previews/Avatar.html" title="Avatar live preview" style="height:72px"></iframe><a class="preview-open" href="../previews/Avatar.html">Open preview on its own</a></div>
-<div class="doc"><p>A person's initials (or photo) in a circle on <code>accent-subtle</code>.</p>
-<ul><li>Sizes 24 (inline in tables), 28 (app header), 32 (default), 40 (profile headers).</li><li>Always pass <code>name</code>; it supplies the initials and the accessible label.</li></ul>
-<h2 id="when-to-use">When to use</h2>
-<p>Represent a person: assignee, author, user menu.</p>
-<h2 id="use-something-else">Use something else</h2>
-<p>Several people → AvatarGroup.</p>
-<h2 id="do">Do</h2>
-<ul><li>Always pass <code>name</code> (initials and accessible label).</li></ul>
-<h2 id="don-t">Don't</h2>
-<ul><li>Don't use avatars for companies or objects; use an Icon.</li></ul></div>
+<nav class="toc onpage" aria-label="On this page"><a href="#guidelines">Guidelines</a><a href="#props">Props</a><a href="#use">Import</a></nav>
+<p class="lede">A person's initials (or photo) in a circle on <code>accent-subtle</code>.</p>
+<figure class="ex-stage is-hero"><iframe src="../previews/Avatar/default.html" title="Avatar: Default" data-autoheight loading="eager" style="height:160px"></iframe><figcaption class="ex-bar"><button type="button" class="ex-btn" data-ex-toggle aria-expanded="false">Show code</button><button type="button" class="ex-btn" data-ex-copy>Copy</button><a class="ex-btn" href="../previews/Avatar/default.html">Open</a></figcaption><pre class="code ex-code" hidden><code>&lt;&gt;
+  &lt;Avatar name=&quot;Priya Raman&quot; size={24} /&gt;
+  &lt;Avatar name=&quot;Lina Park&quot; /&gt;
+  &lt;Avatar name=&quot;Tom Becker&quot; size={40} /&gt;
+&lt;/&gt;</code></pre></figure>
+<h2 id="guidelines">Guidelines</h2>
+<div class="doc"><ul><li>Sizes 24 (inline in tables), 28 (app header), 32 (default), 40 (profile headers).</li><li>Always pass <code>name</code>; it supplies the initials and the accessible label.</li></ul></div>
+<div class="use-grid"><div class="use-card"><h3 class="title-4">When to use</h3><p>Represent a person: assignee, author, user menu.</p></div><div class="use-card"><h3 class="title-4">Use something else</h3><p>Several people → AvatarGroup.</p></div></div>
+<div class="dd-grid"><div class="dd is-do"><h3 class="title-4">Do</h3><ul><li>Always pass <code>name</code> (initials and accessible label).</li></ul></div><div class="dd is-dont"><h3 class="title-4">Don't</h3><ul><li>Don't use avatars for companies or objects; use an Icon.</li></ul></div></div>
 <h2 id="props">Props</h2><div class="table-wrap"><table class="props"><thead><tr><th>Prop</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>name</code> <span class="req">required</span></td><td><code>string</code></td></tr>
 <tr><td><code>initials</code></td><td><code>string</code></td></tr>
 <tr><td><code>src</code></td><td><code>string</code></td></tr>
 <tr><td><code>size</code></td><td><code>number</code></td></tr>
 </tbody></table></div>
-<h2 id="use">Use</h2><pre class="code"><code>const { Avatar } = window.Tessera;
-const el = React.createElement(Avatar, { /* props */ });</code></pre>
+<h2 id="use">Import</h2><pre class="code"><code>import &#x27;tessera-design-system/styles.css&#x27;;
+import { Avatar } from &#x27;tessera-design-system&#x27;;</code></pre>
 <div class="pager"><a class="pn prev" href="TagGroup.html"><span class="muted">Previous</span>TagGroup</a><a class="pn next" href="AvatarGroup.html"><span class="muted">Next</span>AvatarGroup</a></div>
 <footer class="foot">Tessera is designed and built by <a href="https://priyanka-personal-portfolio.pages.dev/">Priyanka Parab</a>. <a href="https://github.com/priyankaparab-87/tessera">Open source</a> under the MIT licence.</footer>
 </main>
