@@ -170,14 +170,28 @@
   }
 
   function TextField(props) {
-    var id = useId();
+    var id = useId(); var ref = useRef(null);
+    var controlled = props.value != null;
+    var s = useState(!!props.defaultValue), filled = s[0], setFilled = s[1];
+    var hasValue = controlled ? String(props.value) !== '' : filled;
+    function onChange(e) { if (!controlled) setFilled(e.target.value !== ''); props.onChange && props.onChange(e); }
+    function clear() {
+      var el = ref.current; if (!el) return;
+      // set through the native setter so React sees the change and fires onChange
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(el, '');
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      props.onClear && props.onClear();
+      el.focus();
+    }
     var input = h('div', { className: cx('ts-input', 'ts-input--' + (props.size || 'md'), props.disabled && 'is-disabled', props.readOnly && 'is-readonly') },
       props.iconStart ? h(Icon, { name: props.iconStart, size: 16 }) : null,
+      props.prefix ? h('span', { className: 'ts-input__prefix' }, props.prefix) : null,
       h('input', {
-        id: id, type: props.type || 'text', placeholder: props.placeholder, defaultValue: props.defaultValue, value: props.value,
-        onChange: props.onChange, disabled: props.disabled, readOnly: props.readOnly, required: props.required,
+        id: id, ref: ref, type: props.type || 'text', placeholder: props.placeholder, defaultValue: props.defaultValue, value: props.value,
+        onChange: onChange, disabled: props.disabled, readOnly: props.readOnly, required: props.required,
         'aria-invalid': props.error ? true : undefined, 'aria-describedby': (props.error || props.description) ? id + '-msg' : undefined
       }),
+      props.clearable && hasValue && !props.disabled && !props.readOnly ? h('button', { type: 'button', className: 'ts-input__clear', 'aria-label': 'Clear ' + (props.label || 'field'), onClick: clear }, h(Icon, { name: 'close', size: 16 })) : null,
       props.suffix ? h('span', { className: 'ts-input__suffix' }, props.suffix) : null
     );
     return Field(props, input, id);
@@ -477,7 +491,7 @@
     function clamp(n) { return Math.min(max, Math.max(min, n)); }
     return FieldShell(props, id,
       h('div', { className: cx('ts-input', 'ts-number', 'ts-input--' + (props.size || 'md'), props.disabled && 'is-disabled') },
-        props.prefix ? h('span', { className: 'ts-input__suffix' }, props.prefix) : null,
+        props.prefix ? h('span', { className: 'ts-input__prefix' }, props.prefix) : null,
         h('input', { id: id, type: 'text', inputMode: 'decimal', value: v, disabled: props.disabled, onChange: function (e) { var n = Number(e.target.value); if (!isNaN(n)) set(n); } }),
         props.suffix ? h('span', { className: 'ts-input__suffix' }, props.suffix) : null,
         h('div', { className: 'ts-number__steps' },

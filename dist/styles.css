@@ -389,7 +389,8 @@ html, body { margin: 0; background: var(--bg-page); color: var(--text); font-fam
 .ts-input.is-disabled { background: var(--surface-muted); border-color: var(--border); }
 .ts-input.is-disabled input, .ts-input.is-disabled select { color: var(--text-disabled); cursor: not-allowed; }
 .ts-input.is-readonly { background: var(--surface-muted); border-color: var(--border); }
-.ts-input__suffix { color: var(--text-muted); }
+.ts-input__suffix, .ts-input__prefix { color: var(--text-muted); flex: none; white-space: nowrap; }
+.ts-input .ts-input__clear { flex: none; }
 .ts-input__clear { display: inline-flex; border: 0; background: transparent; color: var(--text-muted); cursor: pointer; padding: 2px; border-radius: var(--radius-xs); }
 .ts-input__clear:hover { color: var(--text); background: var(--surface-hover); }
 .ts-select select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: var(--space-24); }

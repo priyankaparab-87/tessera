@@ -13,6 +13,10 @@ What changed in Tessera each week, newest first, summarised per component or acr
 ### Timeline
 - The examples now play like a live record: in the activity feed, events arrive one at a time; in order progress, each stage moves from not started to in progress to done. Both play once, and **Run again** replays them.
 
+### TextField
+- New `prefix` option for fixed text before the value, such as a currency or `https://`, to go with the existing `suffix`.
+- New `clearable` option adds a × that empties the field and puts the cursor back in it. `onClear` tells you when it was used.
+
 ### Design system
 - Tessera is now an npm package, `tessera-design-system`. Install it with `npm install tessera-design-system`, import `tessera-design-system/styles.css` once and import components by name, with TypeScript types included. No more copying files or putting React on `window`.
 - For pages without a build step, the same files load from the jsDelivr CDN.

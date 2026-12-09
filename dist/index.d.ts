@@ -74,7 +74,16 @@ export interface DividerProps { vertical?: boolean; subtle?: boolean; className?
  * Don't: Don't use dividers between every row of a list; List and Table already have them.
  */
 export declare const Divider: React.FC<DividerProps>;
-export interface TextFieldProps { label?: string; placeholder?: string; value?: string; defaultValue?: string; onChange?: (e: any) => void; description?: string; error?: string; required?: boolean; disabled?: boolean; readOnly?: boolean; size?: 'sm' | 'md' | 'lg'; iconStart?: string; suffix?: string; type?: string; className?: string }
+export interface TextFieldProps { label?: string; placeholder?: string; value?: string; defaultValue?: string; onChange?: (e: any) => void; description?: string; error?: string; required?: boolean; disabled?: boolean; readOnly?: boolean; size?: 'sm' | 'md' | 'lg'; iconStart?: string;
+  /** Text before the value, such as a currency or URL scheme: "€", "https://". */
+  prefix?: string;
+  /** Text after the value, such as a unit: "%", "kg". */
+  suffix?: string;
+  /** Show a × button that empties the field when it has a value. */
+  clearable?: boolean;
+  /** Called after the field is cleared with the × button. onChange also fires, with an empty value. */
+  onClear?: () => void;
+  type?: string; className?: string }
 /** Use: Single-line free text: names, IDs, emails, short answers.
  * Instead: Multiple lines → TextArea. Numbers with steps → NumberField. Choose from a known list → Select or Combobox. Search a list → SearchField. Secret → PasswordField.
  * Do: Always give a visible `label`; placeholders are examples, not labels.
