@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Tessera","components":[{"name":"Icon"},{"name":"Button"},{"name":"IconButton"},{"name":"ButtonGroup"},{"name":"SplitButton"},{"name":"ToggleButton"},{"name":"SegmentedControl"},{"name":"Link"},{"name":"CopyButton"},{"name":"TextField"},{"name":"TextArea"},{"name":"NumberField"},{"name":"PasswordField"},{"name":"SearchField"},{"name":"Select"},{"name":"Combobox"},{"name":"MultiSelect"},{"name":"Checkbox"},{"name":"CheckboxGroup"},{"name":"Radio"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"Slider"},{"name":"Calendar"},{"name":"DatePicker"},{"name":"DateRangePicker"},{"name":"TimePicker"},{"name":"FileUpload"},{"name":"InlineEdit"},{"name":"Fieldset"},{"name":"Menu"},{"name":"MenuButton"},{"name":"Popover"},{"name":"Tooltip"},{"name":"Dialog"},{"name":"ConfirmDialog"},{"name":"Drawer"},{"name":"Toast"},{"name":"CommandPalette"},{"name":"Alert"},{"name":"Banner"},{"name":"ProgressBar"},{"name":"Spinner"},{"name":"Skeleton"},{"name":"EmptyState"},{"name":"AppHeader"},{"name":"SideNav"},{"name":"TopNav"},{"name":"Tabs"},{"name":"Breadcrumbs"},{"name":"Pagination"},{"name":"Stepper"},{"name":"Accordion"},{"name":"TreeView"},{"name":"Badge"},{"name":"Tag"},{"name":"TagGroup"},{"name":"Avatar"},{"name":"AvatarGroup"},{"name":"Kbd"},{"name":"CodeInline"},{"name":"CodeBlock"},{"name":"CopyInline"},{"name":"DescriptionList"},{"name":"Stat"},{"name":"Timeline"},{"name":"Comment"},{"name":"List"},{"name":"Card"},{"name":"Divider"},{"name":"Table"},{"name":"PageHeader"},{"name":"Toolbar"},{"name":"TableToolbar"},{"name":"FilterBar"},{"name":"FilterPanel"},{"name":"KanbanColumn"},{"name":"KanbanCard"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Tessera","components":[{"name":"Icon"},{"name":"Button"},{"name":"IconButton"},{"name":"ButtonGroup"},{"name":"SplitButton"},{"name":"ToggleButton"},{"name":"SegmentedControl"},{"name":"Link"},{"name":"CopyButton"},{"name":"TextField"},{"name":"TextArea"},{"name":"NumberField"},{"name":"PasswordField"},{"name":"SearchField"},{"name":"Select"},{"name":"Combobox"},{"name":"MultiSelect"},{"name":"Checkbox"},{"name":"CheckboxGroup"},{"name":"Radio"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"Slider"},{"name":"RangeSlider"},{"name":"Calendar"},{"name":"DatePicker"},{"name":"DateRangePicker"},{"name":"TimePicker"},{"name":"FileUpload"},{"name":"InlineEdit"},{"name":"Fieldset"},{"name":"Menu"},{"name":"MenuButton"},{"name":"Popover"},{"name":"Tooltip"},{"name":"Dialog"},{"name":"ConfirmDialog"},{"name":"Drawer"},{"name":"Toast"},{"name":"CommandPalette"},{"name":"Alert"},{"name":"Banner"},{"name":"ProgressBar"},{"name":"Spinner"},{"name":"Skeleton"},{"name":"EmptyState"},{"name":"AppHeader"},{"name":"SideNav"},{"name":"TopNav"},{"name":"Tabs"},{"name":"Breadcrumbs"},{"name":"Pagination"},{"name":"Stepper"},{"name":"Accordion"},{"name":"TreeView"},{"name":"Badge"},{"name":"Tag"},{"name":"TagGroup"},{"name":"Avatar"},{"name":"AvatarGroup"},{"name":"Kbd"},{"name":"CodeInline"},{"name":"CodeBlock"},{"name":"CopyInline"},{"name":"DescriptionList"},{"name":"Stat"},{"name":"Timeline"},{"name":"Comment"},{"name":"List"},{"name":"Card"},{"name":"Divider"},{"name":"Table"},{"name":"PageHeader"},{"name":"Toolbar"},{"name":"TableToolbar"},{"name":"FilterBar"},{"name":"FilterPanel"},{"name":"KanbanColumn"},{"name":"KanbanCard"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -794,6 +794,22 @@
         style: { '--ts-fill': pct + '%' }, onChange: function (e) { set(Number(e.target.value)); } }));
   }
 
+  function RangeSlider(props) {
+    var id = useId(); var min = props.min || 0, max = props.max != null ? props.max : 100, step = props.step || 1;
+    var st = useControlled(props.value, props.defaultValue || [min, max], props.onChange), v = st[0], set = st[1];
+    var lo = v[0], hi = v[1]; var span = (max - min) || 1;
+    var pLo = ((lo - min) / span) * 100, pHi = ((hi - min) / span) * 100;
+    var fmt = props.format || function (n) { return n + (props.unit || ''); };
+    var name = props.label || 'Range';
+    return FieldShell(Object.assign({}, props, { labelAside: props.showValue === false ? null : h('span', { className: 'ts-num' }, fmt(lo) + ' – ' + fmt(hi)) }), id,
+      h('div', { className: cx('ts-range', props.disabled && 'is-disabled', pLo > 50 && 'is-lo-top'), style: { '--ts-lo': pLo + '%', '--ts-hi': pHi + '%' } },
+        h('div', { className: 'ts-range__track', 'aria-hidden': true }),
+        h('input', { id: id, type: 'range', className: 'ts-range__input ts-range__input--lo', min: min, max: max, step: step, value: lo, disabled: props.disabled,
+          'aria-label': name + ' minimum', 'aria-valuetext': String(fmt(lo)), onChange: function (e) { set([Math.min(Number(e.target.value), hi), hi]); } }),
+        h('input', { type: 'range', className: 'ts-range__input ts-range__input--hi', min: min, max: max, step: step, value: hi, disabled: props.disabled,
+          'aria-label': name + ' maximum', 'aria-valuetext': String(fmt(hi)), onChange: function (e) { set([lo, Math.max(Number(e.target.value), lo)]); } })));
+  }
+
   function FileUpload(props) {
     var id = useId(); var s = useState(props.files || []), files = s[0], setFiles = s[1]; var d = useState(false), drag = d[0], setDrag = d[1];
     function add(list) { var next = files.concat(Array.prototype.map.call(list, function (f) { return { name: f.name, size: f.size }; })); setFiles(next); props.onChange && props.onChange(next); }
@@ -1220,7 +1236,7 @@
   var api = {
     Icon: Icon, Button: Button, IconButton: IconButton, ButtonGroup: ButtonGroup, SplitButton: SplitButton, ToggleButton: ToggleButton, SegmentedControl: SegmentedControl, Link: Link, CopyButton: CopyButton,
     TextField: TextField, TextArea: TextArea, NumberField: NumberField, PasswordField: PasswordField, SearchField: SearchField, Select: Select, Combobox: Combobox, MultiSelect: MultiSelect,
-    Checkbox: Checkbox, CheckboxGroup: CheckboxGroup, Radio: Radio, RadioGroup: RadioGroup, Switch: Switch, Slider: Slider, Calendar: Calendar, DatePicker: DatePicker, DateRangePicker: DateRangePicker, TimePicker: TimePicker,
+    Checkbox: Checkbox, CheckboxGroup: CheckboxGroup, Radio: Radio, RadioGroup: RadioGroup, Switch: Switch, Slider: Slider, RangeSlider: RangeSlider, Calendar: Calendar, DatePicker: DatePicker, DateRangePicker: DateRangePicker, TimePicker: TimePicker,
     FileUpload: FileUpload, InlineEdit: InlineEdit, Fieldset: Fieldset,
     Menu: Menu, MenuButton: MenuButton, Popover: Popover, Tooltip: Tooltip, Dialog: Dialog, ConfirmDialog: ConfirmDialog, Drawer: Drawer, Toast: Toast, CommandPalette: CommandPalette,
     Alert: Alert, Banner: Banner, ProgressBar: ProgressBar, Spinner: Spinner, Skeleton: Skeleton, EmptyState: EmptyState,
